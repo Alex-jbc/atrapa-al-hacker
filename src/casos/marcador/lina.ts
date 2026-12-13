@@ -20,31 +20,3 @@ export function crearLina(scene: Phaser.Scene) {
   }
   return scene.add.sprite(1104,280,'lina',0).setOrigin(.5,.955).setScale(.15).play('lina-espera')
 }
-
-// El retrato y la árbitra del escritorio usan el mismo reloj y las mismas texturas.
-export function retrato(lina: Phaser.GameObjects.Sprite, panel: HTMLElement, victoria = false) {
-  const mara = lina.texture.key==='mara'
-  const cuadrado = mara || lina.texture.key==='leo'
-  panel.classList.add('con-lina')
-  const canvas = document.createElement('canvas')
-  canvas.width = 285
-  canvas.height = 246
-  canvas.setAttribute('aria-hidden','true')
-  panel.querySelector('.panel')!.prepend(canvas)
-  const ctx = canvas.getContext('2d')!
-  ctx.imageSmoothingEnabled = false
-  const pintar = () => {
-    const f = lina.frame
-    ctx.clearRect(0,0,285,246)
-    ctx.drawImage(f.source.image as HTMLImageElement,f.cutX,f.cutY,f.cutWidth,f.cutHeight,cuadrado ? 19 : 0,0,cuadrado ? 246 : 285,246)
-  }
-  lina.on('animationupdate',pintar)
-  if (!cuadrado) lina.setOrigin(.5,victoria ? .99 : .955)
-  const nombre = mara ? 'mara-' : cuadrado ? 'leo-' : 'lina-'
-  lina.play(nombre+(victoria ? 'celebra' : 'habla'))
-  pintar()
-  return () => {
-    lina.off('animationupdate',pintar)
-    lina.play(nombre+'espera')
-  }
-}
