@@ -5,7 +5,8 @@ Parameters:
   OrigenJuego:
     Type: String
     Description: Origen HTTPS de Amplify sin barra final
-    AllowedPattern: 'https://[A-Za-z0-9.-]+'
+    AllowedPattern: 'https://[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+'
+    ConstraintDescription: Usa un origen HTTPS sin ruta, puerto ni barra final.
 Resources:
   Api:
     Type: AWS::Serverless::HttpApi
@@ -35,6 +36,11 @@ Resources:
             Path: /veredicto
             Method: POST
             PayloadFormatVersion: '2.0'
+  RegistrosVeredicto:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Veredicto}'
+      RetentionInDays: 7
 Outputs:
   VeredictoUrl:
     Value: !Sub 'https://${Api}.execute-api.${AWS::Region}.${AWS::URLSuffix}/veredicto'

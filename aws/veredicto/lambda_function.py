@@ -10,17 +10,19 @@ def lambda_handler(event, context):
     if event.get("requestContext", {}).get("http", {}).get("method") != "POST":
         return responder(405, {"error": "Usa POST"})
     try:
-        body = json.loads(event.get("body") or "{}")
+        raw = event.get("body")
+        if not isinstance(raw, str) or len(raw) > 4096 or event.get("isBase64Encoded"):
+            raise ValueError
+        body = json.loads(raw)
         caso, decision, pruebas = body["casoId"], body["hipotesis"], body["evidencias"]
         if type(caso) is not int or not 0 <= caso < len(SOLUCIONES):
             raise ValueError
-        # Los clientes anteriores solo envían hipótesis y pruebas.
         comparacion = body.get("comparacion")
-        if "campos" in SOLUCIONES[caso] and "comparacion" not in body:
+        if ("comparacion" in SOLUCIONES[caso]) != ("comparacion" in body):
             raise ValueError
         if "comparacion" in body and (
-            "comparacion" not in SOLUCIONES[caso] or not isinstance(comparacion, list)
-            or len(comparacion) != 3 or not all(isinstance(x, str) and x for x in comparacion)
+            not isinstance(comparacion, list)
+            or len(comparacion) != 3 or not all(isinstance(x, str) and x.strip() for x in comparacion)
         ):
             raise ValueError
         total = len(SOLUCIONES[caso]["proof"])
@@ -28,7 +30,7 @@ def lambda_handler(event, context):
             raise ValueError
         if len(set(pruebas)) != total or any(not x or x.startswith("/") for x in pruebas):
             raise ValueError
-    except (ValueError, TypeError, KeyError):
+    except (ValueError, TypeError, KeyError, RecursionError):
         return responder(400, {"error": "Informe inválido"})
     caso = SOLUCIONES[caso]
     motivo = "hipotesis" if decision != caso["answer"] else (
