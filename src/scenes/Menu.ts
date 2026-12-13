@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { animarPortada } from '../interfaz/portada'
 import { abrirGuia } from '../interfaz/guia'
 import casos from '../casos.json'
 import { ajustar, musica } from '../motor/musica'
@@ -6,9 +7,11 @@ import { el, panel, pantalla, ui } from '../interfaz/ui'
 import { Partida, pendiente, disponible, implementados, victorias } from '../juego/partida'
 
 export class Menu extends Phaser.Scene {
+  private detenerPortada?: () => void
   constructor() { super('Menu') }
 
   create(datos: { casos?: boolean, abrir?:number }) {
+    this.detenerPortada=undefined
     pantalla(this, '', e => {
       if (e.repeat) return
       if (e.key === 'Escape') {
@@ -30,12 +33,14 @@ export class Menu extends Phaser.Scene {
   }
 
   private inicio() {
-    ui.innerHTML = `<div class="fondo"></div>
+    this.detenerPortada?.()
+    ui.innerHTML = `<div class="fondo portada" aria-hidden="true"></div>
       <h1>ATRAPA AL<span>HACKER</span></h1>
       <nav class="inicio"><button id="jugar">Jugar</button><button id="opciones">Opciones</button>
       <button id="creditos">Créditos</button></nav>
       <button id="manual" class="plano">&gt;_ Guía de comandos</button>
       <button id="musica" class="plano"></button>`
+    this.detenerPortada=animarPortada(this)
     el('manual').onclick = () => abrirGuia(this,'inicio',() => el('jugar').focus())
     el('jugar').focus()
     el('jugar').onclick = () => this.casos()
@@ -90,6 +95,8 @@ export class Menu extends Phaser.Scene {
   }
 
   private casos() {
+    this.detenerPortada?.()
+    this.detenerPortada=undefined
     let elegido = 0
     ui.innerHTML = `<div class="fondo difuso"></div><h2 class="titulo">Elige un caso</h2>
     <nav id="casos">${casos.map((c,i) => {

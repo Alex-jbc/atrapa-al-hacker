@@ -103,11 +103,13 @@ button{touch-action:manipulation}
   .compacta #musica,.compacta #manual{min-height:36px;padding:4px 8px}
   .compacta .pie span{font-size:16px}
 }
-.compacta:not(.apaisada) .fondo:not(.difuso){background-size:auto 66%;background-position:86% 0;background-repeat:no-repeat}
-.compacta:not(.apaisada) .fondo:not(.difuso):after{content:'';position:absolute;inset:0;background:linear-gradient(#10092188,transparent 38%,#110926 66%)}
-.compacta:not(.apaisada) h1{left:9%;top:9%;font-size:min(16vw,10vh)}
+.compacta:not(.apaisada) h1{left:9%;top:6.5%;font-size:min(16vw,9vh)}
 .compacta:not(.apaisada) .inicio{top:auto;bottom:13%;width:min(72%,390px);left:50%;transform:translateX(-50%);gap:12px}
 .compacta:not(.apaisada) .inicio button{font-size:clamp(27px,4vh,40px)}
+@media(max-height:640px){
+  .compacta:not(.apaisada) h1:after{display:none}
+  .compacta:not(.apaisada) .inicio{bottom:10%}
+}
 .compacta:not(.apaisada) #casos{inset:15% 5% 12%;flex-direction:column;gap:1.5vh;overflow:auto;pointer-events:auto;justify-content:safe center}
 .compacta:not(.apaisada) .tarjeta{width:min(98%,580px);display:grid;grid-template-columns:auto 1fr;align-items:center;padding:10px;flex:none;text-align:center;font-size:clamp(22px,4vw,34px)}
 .compacta:not(.apaisada) .arte{height:min(17vh,31vw,160px);width:auto;grid-row:1/3}

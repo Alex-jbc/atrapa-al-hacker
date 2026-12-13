@@ -15,7 +15,7 @@ button:disabled{cursor:default}
 .plano:before{background:#120a2a99}
 .plano:is(:hover,:focus){text-shadow:none}
 kbd{font:inherit;background:var(--crema);color:var(--noche);border-radius:5px;padding:0 8px;margin-right:6px}
-.fondo{background:center/cover url('/assets/backgrounds/menu.webp')}
+.fondo.difuso{background:center/cover url('/assets/menu/auditorio.webp')}
 h1,.titulo{margin:0;position:absolute;transform:rotate(-2deg) skewX(-10deg);text-shadow:0 9px #580d74,0 14px #130222;filter:drop-shadow(0 0 9px #150425);font-weight:400;-webkit-text-stroke:4px;letter-spacing:1px}
 h1{left:75px;top:108px;font-size:122px;line-height:.75}
 h1 span{display:block;color:var(--menta);font-size:164px}

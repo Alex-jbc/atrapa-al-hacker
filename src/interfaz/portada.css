@@ -1,0 +1,42 @@
+/* El auditorio, los reflejos y las poses comparten la cuadrícula de 1280 × 720. */
+.fondo.portada{overflow:hidden;background:#0e0822;pointer-events:none}
+.auditorio{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:0 0;
+  background:url('/assets/menu/auditorio.webp') center/cover}
+.auditor-menu{position:absolute;left:910px;top:213px;width:232px;height:464px;
+  background:url('/assets/menu/auditor.webp') no-repeat;image-rendering:pixelated}
+.sombra-auditor{position:absolute;left:915px;top:637px;width:166px;height:21px;border-radius:50%;
+  background:#0d0525c9;box-shadow:0 4px 6px #10072599}
+.auditor-menu:after{content:'';position:absolute;top:437px;left:0;width:100%;height:68px;
+  background:inherit;background-position-y:-369px;transform:scaleY(-1);opacity:.22;
+  mask-image:linear-gradient(transparent,#000)}
+.televisor{position:absolute;left:633px;top:209px;width:316px;height:155px;
+  clip-path:polygon(0 21%,100% 0,100% 90%,0 100%);overflow:hidden}
+.emision{position:absolute;inset:0;background:radial-gradient(ellipse at 31% 55%,#70125b,#1a0936 56%,#0c0525);
+  display:none;overflow:hidden}
+.emision:before,.emision:after{content:'';position:absolute;inset:0;z-index:1}
+.emision:before{background:repeating-linear-gradient(transparent 0 4px,#14002955 4px 6px)}
+.emision:after{background:linear-gradient(90deg,#ff3fba 25%,transparent 25% 67%,#69faff 67%);
+  height:4px;top:40px;box-shadow:39px 78px #ff3fba,-110px 86px #69faff;opacity:.72}
+.mascara{position:absolute;left:12px;top:23px;width:154px;height:132px;overflow:hidden}
+.mascara img{width:462px;max-width:none;image-rendering:pixelated}
+.emision span{position:absolute;right:30px;top:43px;font:88px/1 'Jersey 10',monospace;
+  color:#ff8ed6;text-shadow:-4px 0 #ba136f,4px 2px #286a96;transform:skewY(-4deg)}
+.reflejo-tv{position:absolute;top:593px;left:625px;width:97px;height:127px;opacity:0;
+  background:repeating-linear-gradient(178deg,#ff39c5 0 4px,#ad208b 4px 9px,#ff70d9 9px 12px);
+  mask-image:linear-gradient(90deg,transparent,#000,transparent)}
+.piloto{position:absolute;left:1110px;top:426px;width:16px;height:3px;background:#99ffeb}
+@media (prefers-reduced-motion:no-preference){
+  .auditorio[data-pose="1"] .auditor-menu{background-position-x:-232px}
+  .auditorio[data-pose="2"] .auditor-menu{background-position-x:-464px}
+  .auditorio[data-pose="3"] .auditor-menu{background-position-x:-696px}
+  .auditorio[data-senal]:not([data-senal=""]) .emision{display:block}
+  .auditorio[data-senal]:not([data-senal=""]) .reflejo-tv{opacity:.68}
+  .auditorio[data-senal]:not([data-senal=""]) .piloto{background:#ff78dd;box-shadow:0 0 11px 4px #fe32bd}
+  [data-senal="guino"] .mascara img{transform:translateX(-154px)}
+  [data-senal="guino"] .emision:after{transform:translate(-55px,12px)}
+  [data-senal="ruido"] .emision{background:repeating-linear-gradient(177deg,#530d5b 0 6px,#181136 6px 11px,#292367 11px 15px)}
+  [data-senal="ruido"] .mascara{transform:translateX(21px);opacity:.65}
+  [data-senal="ruido"] .emision:after{top:53px;box-shadow:25px 29px #ff40c6,-164px 20px #52ffdc,116px 71px #e245cb}
+  [data-senal="ruido"] .emision span{transform:translate(-12px,4px) skewX(-9deg)}
+}
+.compacta:not(.apaisada) .portada .auditorio{mask-image:linear-gradient(transparent,#000 16% 81%,transparent)}
