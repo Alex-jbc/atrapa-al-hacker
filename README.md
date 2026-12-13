@@ -132,9 +132,12 @@ Desde la raíz, instala las dependencias con `npm ci` y comprueba el controlador
 ```sh
 python -m unittest discover -s tests
 npm run build
+node tests/distribucion.mjs
 ```
 
-Para las pruebas de navegador, deja el servidor de desarrollo abierto con la configuración local y ejecuta en otra terminal los siguientes comandos. Se usa Playwright Core con Edge instalado. Para Chrome define `BROWSER=chrome`. La variable `DEMO_URL` permite elegir otro puerto.
+La última prueba abre una vista previa local de `dist` en Edge. Verifica la carga inicial, el gesto del mando y el cambio entre los tres casos. Al terminar cierra la vista previa. Phaser se compila por separado para poder conservar el motor en caché al actualizar el juego.
+
+Para las pruebas de partida, deja el servidor de desarrollo abierto con la configuración local y ejecuta en otra terminal los siguientes comandos. Se usa Playwright Core con Edge instalado. Para Chrome define `BROWSER=chrome`. La variable `DEMO_URL` permite elegir otro puerto.
 
 ```sh
 npm test
