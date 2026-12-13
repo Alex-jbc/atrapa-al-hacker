@@ -2,7 +2,23 @@
 
 La demo tiene tres expedientes. El navegador guarda la partida y envía únicamente el informe a la API. En desarrollo, Vite pasa ese informe a Python local. En producción, Amplify Hosting sirve el juego y API Gateway HTTP llama a Lambda. El paquete no despliega recursos por sí solo.
 
-**Estado local** · Se probaron el controlador y la compilación de Vite. Se validó y empaquetó la plantilla en local con SAM CLI 1.175.0 para Ohio (`us-east-2`). Quedan pendientes la autorización, la verificación de permisos de creación, el despliegue, la URL real y los recorridos desde el dominio de Amplify.
+**En producción** · [Jugar en Amplify](https://main.dfyau3mddz1ki.amplifyapp.com/). La primera publicación corresponde a [8a2f8a4](https://github.com/Alex-jbc/atrapa-al-hacker/commit/8a2f8a41800f14edb9f629d6bdf7398e50f1af4b). Se validó la plantilla con SAM CLI 1.175.0 y se desplegó la pila `atrapa-al-hacker` en Ohio (`us-east-2`) con un conjunto de cambios de CloudFormation y un ZIP de Lambda en S3 privado.
+
+### Actualizar el sitio existente
+
+La rama de alojamiento `main` se publica manualmente. Un push a GitHub solo actualiza las fuentes. Para publicar otra versión en la misma dirección, ejecuta en PowerShell desde la raíz del repositorio con las dependencias instaladas:
+
+```powershell
+$env:VITE_VEREDICTO_URL='https://wkxug3zkdg.execute-api.us-east-2.amazonaws.com/veredicto'
+npm run build:aws
+if ($LASTEXITCODE -ne 0) { throw 'Falló la compilación' }
+Compress-Archive -Path dist/* -DestinationPath juego-web.zip -Force
+Remove-Item Env:VITE_VEREDICTO_URL
+```
+
+Publica `juego-web.zip` en la rama existente de Amplify Hosting y verifica el enlace. Conserva el ZIP de fuentes fuera del sitio. El archivo `amplify.yml` queda disponible para una futura conexión automática con GitHub.
+
+Si cambia el controlador, vuelve a validar y empaquetar la función. Actualiza la misma pila con un artefacto nuevo y conserva `OrigenJuego=https://main.dfyau3mddz1ki.amplifyapp.com`. Si cambia la salida `VeredictoUrl`, actualiza el comando anterior y recompila el sitio.
 
 ## Estructura del proyecto
 
