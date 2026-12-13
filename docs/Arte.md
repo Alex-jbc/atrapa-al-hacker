@@ -2,13 +2,19 @@
 
 ## Recursos de distribución
 
-Los 27 PNG maestros se conservan en [arte/originales](../arte/originales). El juego utiliza 25 imágenes WebP en [public/assets](../public/assets). La puerta y la hoja de poses iniciales se conservan como referencia. Las versiones animadas ocupan su lugar en el juego.
+Los 29 PNG maestros se conservan en [arte/originales](../arte/originales). La distribución contiene 27 imágenes WebP en [public/assets](../public/assets). La puerta, la hoja de poses inicial y el fondo original del menú se conservan como referencia. Las versiones animadas ocupan su lugar en el juego.
 
-La primera optimización redujo los recursos de 31 995 655 a 4 690 082 bytes. Las cinco imágenes de esta fase añaden 784 412 bytes, para un total de 5 474 494 bytes. Son tamaños en disco de la carpeta completa. La descarga de una partida depende de los casos que se abran y de la caché.
+La primera optimización redujo los recursos de 31 995 655 a 4 690 082 bytes. Custodia y NULL añaden 784 412 bytes y el menú animado aporta 358 118 bytes, para un total de 5 832 612 bytes. Son tamaños en disco de la carpeta completa. La descarga de una partida depende de los casos que se abran y de la caché.
 
 Para regenerar los WebP, instala FFmpeg con libwebp, asegúrate de que `ffmpeg` esté en el PATH o define la variable `FFMPEG` con la ruta al ejecutable. Ejecuta `node tools/optimizar.mjs` desde la raíz. El script sobrescribe las copias para web. El desarrollo habitual y la compilación usan los WebP del repositorio y no requieren FFmpeg.
 
 Los fondos se ajustan al lienzo de 1280 × 720. Las portadas miden 576 × 576, salvo la de Custodia, de 960 × 960, que conserva el original de la portada del osito. Las hojas anteriores conservan dimensiones, transparencia y coordenadas de recorte. El motor libera las texturas y animaciones exclusivas al pasar a otro caso.
+
+## Menú principal
+
+El fondo del auditorio y las cuatro poses del auditor se regeneran con `node tools/optimizar.mjs --menu`. La [animación de portada](../src/interfaz/portada.ts) usa el reloj de Phaser a ocho pasos por segundo. El auditor respira, se ajusta los auriculares y mira hacia la pantalla cuando aparece NULL. El reflejo del piso y el piloto de la mesa cambian con la señal.
+
+La portada solicita la hoja de NULL a los 1,5 segundos y muestra la primera interferencia a los 3,25 segundos si la imagen está lista. Después de cada reacción espera entre 12 y 21 segundos. El reloj de la secuencia se pausa al abrir un panel o al ocultar la pestaña. Con la preferencia de movimiento reducido, la portada permanece estática.
 
 ## Custodia
 
