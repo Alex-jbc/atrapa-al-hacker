@@ -22,9 +22,9 @@ La libreta guarda cada documento que lees. Elige una hipótesis, adjunta pruebas
 | 02 · Una fila interminable | Leo atendió a una estudiante y el kiosco imprimió tres turnos. ¿Cuántas solicitudes hubo? | Tres pruebas y una comparación de operaciones, reintentos y turnos. |
 | 03 · El osito de miel | Suena la alarma de Honey Bear. Mara debe decidir qué hacer con dos envíos activos. | Tres pruebas y una comparación de horarios y destinos. |
 
-Cada veredicto correcto abre el siguiente expediente. La feria se completa al resolver los tres. Puedes repetir un caso sin perder la victoria anterior.
+Entre los registros se repite una firma, **NØ**. Sigue su rastro sin perder de vista las horas de cada incidente. Cada veredicto correcto abre el siguiente expediente. La feria se completa al resolver los tres. Puedes repetir un caso sin perder la victoria anterior.
 
-![Sala de Custodia con el osito Honey Bear, el panel V3 y Mara esperando al auditor](docs/media/custodia.webp)
+![Sala de Custodia con el osito Honey Bear, el panel V3 y Mara esperando al auditor](docs/media/custodia-v3.webp)
 
 ## Cómo empezar
 
@@ -123,7 +123,7 @@ flowchart TD
 | [dev](dev) y [aws](aws) | Adaptador de desarrollo, infraestructura y validación en Python. |
 | [arte/originales](arte/originales) y [public/assets](public/assets) | PNG maestros y copias WebP que recibe el navegador. |
 
-Los gráficos de distribución ocupan **4,69 MB** frente a los **32 MB** originales. Los escenarios se cargan a demanda y las texturas exclusivas se liberan al cambiar de expediente. El [proceso de arte](docs/Arte.md) explica cómo regenerar las imágenes y cómo se animan Mara y Honey Bear.
+Los gráficos de distribución ocupan **5,47 MB** incluidas las nuevas animaciones de NULL y Custodia. Los escenarios se cargan a demanda y las texturas exclusivas se liberan al cambiar de expediente. El [proceso de arte](docs/Arte.md) explica cómo regenerar las imágenes y cómo se animan Mara y Honey Bear.
 
 ## Pruebas
 
@@ -143,6 +143,7 @@ Para las pruebas de partida, deja el servidor de desarrollo abierto con la confi
 npm test
 node tests/progreso.mjs
 node tests/custodia.mjs
+node tests/null.mjs
 node tests/adaptable.mjs
 node tests/memoria.mjs
 node tests/reloj.mjs
