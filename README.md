@@ -24,11 +24,11 @@ La libreta guarda cada documento que lees. Elige una hipótesis, adjunta pruebas
 
 Cada veredicto correcto abre el siguiente expediente. La feria se completa al resolver los tres. Puedes repetir un caso sin perder la victoria anterior.
 
-![Sala de Custodia con el osito Honey Bear, el panel V3 y Mara esperando al auditor](docs/media/custodia.png)
+![Sala de Custodia con el osito Honey Bear, el panel V3 y Mara esperando al auditor](docs/media/custodia.webp)
 
 ## Cómo empezar
 
-Necesitas Git, Node.js 22.12 o posterior, npm, Python 3 y un navegador de escritorio con teclado. Desde una terminal ejecuta lo siguiente.
+Necesitas Git, Node.js 22.12 o posterior, npm, Python 3 y un navegador moderno. Desde una terminal ejecuta lo siguiente.
 
 ```sh
 git clone https://github.com/Alex-jbc/atrapa-al-hacker.git
@@ -42,6 +42,10 @@ Abre [el juego local](http://127.0.0.1:5174/) y mantén la terminal abierta. Sel
 Para jugar en local basta con dejar `VITE_VEREDICTO_URL` vacía, como en [.env.example](.env.example). La libreta mostrará **Ensayo local**. Vite busca `python` en Windows y `python3` en otros sistemas. Si usas otro intérprete, define `PYTHON` en tu terminal antes de iniciar Vite.
 
 ## Controles
+
+En **celular o tableta**, desliza el mando circular para caminar. Toca el botón de acción al acercarte a un personaje o a la computadora. En la terminal, toca el campo, escribe un comando y pulsa **↵**. También puedes insertar un ejemplo desde **Guía**, completarlo con **Tab** o recuperar comandos con **↑** y **↓**. Abre **Libreta** para preparar el informe. Puedes girar la pantalla durante la investigación.
+
+En **portátil o escritorio** usa el teclado o selecciona los botones con el ratón.
 
 | Tecla | Acción |
 | --- | --- |
@@ -102,9 +106,24 @@ flowchart TD
   Cliente -.->|POST /veredicto| API
 ```
 
-**Hoy en local.** El [cliente de veredictos](src/systems/veredicto.ts) envía el informe a Vite. El [adaptador](dev/veredicto.py) invoca el mismo [controlador Python](aws/veredicto/lambda_function.py) preparado para Lambda. Una desconexión permite reintentar sin rehacer el informe.
+**Hoy en local.** El [cliente de veredictos](src/servicios/veredicto.ts) envía el informe a Vite. El [adaptador](dev/veredicto.py) invoca el mismo [controlador Python](aws/veredicto/lambda_function.py) preparado para Lambda. Una desconexión permite reintentar sin rehacer el informe.
 
 **AWS pendiente.** La [plantilla SAM](aws/template.yaml) define la API y Lambda. [Amplify](amplify.yml) publicará solo `dist`. Antes de compilar para producción hay que definir `VITE_VEREDICTO_URL` con la URL HTTPS completa de la API, incluida la ruta `/veredicto`. Un build sin esa URL permite revisar la interfaz, pero no validar informes. `npm run preview` tampoco inicia el adaptador local. Consulta [las instrucciones de despliegue](docs/AWS.md).
+
+### Dónde hacer cada cambio
+
+| Directorio | Responsabilidad |
+| --- | --- |
+| [src/scenes](src/scenes) | Ciclo de vida de menú, sala y mundo digital. |
+| [src/juego](src/juego) | Reglas, progreso, colisiones, terminal e historial. Los expedientes están en [casos.json](src/casos.json). |
+| [src/casos](src/casos) | Montaje y animaciones de Marcador, Inscripciones y Custodia. |
+| [src/motor](src/motor) | Recursos compartidos, movimiento del auditor, ambiente y música. |
+| [src/interfaz](src/interfaz) | Mando, adaptación de pantalla, guía, libreta y componentes HTML. |
+| [src/servicios](src/servicios) | Comunicación con el veredicto local o remoto. |
+| [dev](dev) y [aws](aws) | Adaptador de desarrollo, infraestructura y validación en Python. |
+| [arte/originales](arte/originales) y [public/assets](public/assets) | PNG maestros y copias WebP que recibe el navegador. |
+
+Los gráficos de distribución ocupan **4,69 MB** frente a los **32 MB** originales. Los escenarios se cargan a demanda y las texturas exclusivas se liberan al cambiar de expediente. El [proceso de arte](docs/Arte.md) explica cómo regenerar las imágenes y cómo se animan Mara y Honey Bear.
 
 ## Pruebas
 
@@ -121,6 +140,7 @@ Para las pruebas de navegador, deja el servidor de desarrollo abierto con la con
 npm test
 node tests/progreso.mjs
 node tests/custodia.mjs
+node tests/adaptable.mjs
 node tests/memoria.mjs
 node tests/reloj.mjs
 node tests/personalidad.mjs
@@ -133,7 +153,7 @@ Los recorridos comprueban movimiento, diálogos, foco de la consola, informes, r
 ## Limitaciones
 
 - El progreso pertenece a cada navegador. No hay sincronización entre dispositivos.
-- El juego prioriza escritorio y teclado. El límite configurado de 32 FPS no garantiza una velocidad sostenida en todos los equipos.
+- Las pruebas táctiles simulan tamaños y orientación en Edge. Queda validar el teclado virtual y las áreas seguras en dispositivos físicos, incluido Safari en iOS. El límite configurado de 32 FPS no garantiza una velocidad sostenida en todos los equipos.
 - La publicación en AWS, la comprobación de CORS y una partida completa desde el dominio público siguen pendientes.
 
 ## Autor y créditos
