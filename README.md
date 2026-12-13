@@ -8,7 +8,7 @@ La árbitra sostiene la medalla. La pantalla anuncia a un equipo y el acta da po
 
 En **Atrapa al hacker** eres el auditor de una feria universitaria. La terminal simulada te permite aprender desde cero con archivos ficticios. Cuando escribes `cd`, tu personaje atraviesa la puerta que elegiste.
 
-La libreta guarda cada documento que lees. Elige una hipótesis, adjunta pruebas distintas y envía tu informe. Si la explicación falla, puedes corregirla sin perder lo investigado.
+La libreta guarda lo que investigas. Con `grep -c` anotas el conteo, con `grep` reúnes las líneas coincidentes y con `cat` lees el documento completo. Las consultas al mismo archivo se combinan en una sola ficha. Elige una hipótesis, adjunta pruebas distintas y envía tu informe. Si la explicación falla, puedes corregirla sin perder lo investigado.
 
 **Tres casos jugables en local** · [Cómo empezar](#cómo-empezar) · [Controles](#controles) · [Arquitectura](#arquitectura) · [Pruebas](#pruebas)
 
@@ -110,7 +110,7 @@ flowchart TD
 
 **Hoy en local.** El [cliente de veredictos](src/servicios/veredicto.ts) envía el informe a Vite. El [adaptador](dev/veredicto.py) invoca el mismo [controlador Python](aws/veredicto/lambda_function.py) preparado para Lambda. Una desconexión permite reintentar sin rehacer el informe.
 
-**AWS pendiente.** La [plantilla SAM](aws/template.yaml) define la API y Lambda. [Amplify](amplify.yml) publicará solo `dist`. Antes de compilar para producción hay que definir `VITE_VEREDICTO_URL` con la URL HTTPS completa de la API, incluida la ruta `/veredicto`. Un build sin esa URL permite revisar la interfaz, pero no validar informes. `npm run preview` tampoco inicia el adaptador local. Consulta [las instrucciones de despliegue](docs/AWS.md).
+**Despliegue en AWS pendiente.** La [plantilla SAM](aws/template.yaml) está validada y empaquetada en local. [Amplify](amplify.yml) ejecutará `npm run build:aws` y publicará solo `dist`. Define `VITE_VEREDICTO_URL` con la salida HTTPS de la API en Ohio, incluida la ruta `/veredicto`. Para revisar la interfaz sin API puedes usar `npm run build` y `npm run preview`. La vista previa carece del adaptador local. Consulta [las instrucciones de despliegue](docs/AWS.md).
 
 ### Dónde hacer cada cambio
 
@@ -143,6 +143,7 @@ Para las pruebas de partida, deja el servidor de desarrollo abierto con la confi
 
 ```sh
 npm test
+node tests/adaptador.mjs
 node tests/progreso.mjs
 node tests/custodia.mjs
 node tests/null.mjs
