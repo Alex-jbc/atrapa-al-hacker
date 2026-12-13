@@ -14,7 +14,17 @@ for (const ruta of readdirSync(origen,{recursive:true})) {
   const portada = nombre.startsWith('covers/')
   // Conservar el tamaño de los atlas con coordenadas y pivotes. No reescalar sprites.
   const ancho = fondo ? 1280 : portada ? (nombre.includes('03') ? 960 : 576) : 0
-  const filtro = ancho ? 'scale='+ancho+':'+(fondo?720:ancho)+':flags=lanczos,format=yuv420p' : 'format=yuva420p'
+  // Alinear ojos, manos y pies antes de reducir cada hoja a celdas cuadradas.
+  // Mara tiene 480 px entre centros. Honey Bear tiene 602 px entre centros.
+  const edicion = {
+    'caso-03/custodia.png':'scale=1280:720:flags=lanczos,format=yuv420p',
+    'caso-03/mara.png':'crop=1440:1024:66:0,scale=864:576:flags=lanczos,format=yuva420p',
+    'caso-03/bear.png':'crop=1204:1204:22:4,scale=448:448:flags=lanczos,format=yuva420p',
+    'caso-03/null.png':'scale=672:448:flags=lanczos,format=yuva420p',
+    'caso-03/fiesta.png':'scale=960:480:flags=lanczos,format=yuva420p'
+  }
+  if(process.argv.includes('--custodia') && !edicion[nombre])continue
+  const filtro = edicion[nombre] ?? (ancho ? 'scale='+ancho+':'+(fondo?720:ancho)+':flags=lanczos,format=yuv420p' : 'format=yuva420p')
   mkdirSync(dirname(salida),{recursive:true})
   execFileSync(process.env.FFMPEG || 'ffmpeg',[
     '-hide_banner','-loglevel','error','-y','-i',entrada,'-vf',filtro,'-frames:v','1',
