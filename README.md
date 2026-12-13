@@ -4,13 +4,15 @@
 
 <p align="center"><strong>«Cada carpeta es una puerta, cada archivo es una pista y cada comando te acerca a la verdad»</strong></p>
 
+<p align="center"><strong><a href="https://main.dfyau3mddz1ki.amplifyapp.com/">▶ Jugar ahora en AWS</a></strong> · Tres casos en el navegador · Sin instalación</p>
+
 La árbitra sostiene la medalla. La pantalla anuncia a un equipo y el acta da por ganador a otro. Abre la terminal, escribe `ls` y elige qué puerta investigar.
 
 En **Atrapa al hacker** eres el auditor de una feria universitaria. La terminal simulada te permite aprender desde cero con archivos ficticios. Cuando escribes `cd`, tu personaje atraviesa la puerta que elegiste.
 
 La libreta guarda lo que investigas. Con `grep -c` anotas el conteo, con `grep` reúnes las líneas coincidentes y con `cat` lees el documento completo. Las consultas al mismo archivo se combinan en una sola ficha. Elige una hipótesis, adjunta pruebas distintas y envía tu informe. Si la explicación falla, puedes corregirla sin perder lo investigado.
 
-**Tres casos jugables en local** · [Cómo empezar](#cómo-empezar) · [Controles](#controles) · [Arquitectura](#arquitectura) · [Pruebas](#pruebas)
+[Cómo empezar en local](#cómo-empezar) · [Controles](#controles) · [Arquitectura](#arquitectura) · [Pruebas](#pruebas)
 
 ![El auditor frente a las tres puertas que revela el comando ls en la terminal de Custodia](docs/media/terminal.webp)
 
@@ -100,17 +102,17 @@ flowchart TD
   subgraph Local["Disponible en desarrollo local"]
     Vite["Vite y adaptador Python"] --> Python["Controlador local"]
   end
-  subgraph AWS["AWS · despliegue pendiente"]
-    Amplify["Amplify Hosting"] -.->|Sirve dist| Menu
-    API["API Gateway HTTP"] -.-> Lambda["Lambda en Python"]
+  subgraph AWS["AWS · Ohio"]
+    Amplify["Amplify Hosting"] -->|Sirve dist| Menu
+    API["API Gateway HTTP"] --> Lambda["Lambda en Python"]
   end
   Cliente -->|POST /veredicto| Vite
-  Cliente -.->|POST /veredicto| API
+  Cliente -->|POST /veredicto| API
 ```
 
 **Hoy en local.** El [cliente de veredictos](src/servicios/veredicto.ts) envía el informe a Vite. El [adaptador](dev/veredicto.py) invoca el mismo [controlador Python](aws/veredicto/lambda_function.py) preparado para Lambda. Una desconexión permite reintentar sin rehacer el informe.
 
-**Despliegue en AWS pendiente.** La [plantilla SAM](aws/template.yaml) está validada y empaquetada en local. [Amplify](amplify.yml) ejecutará `npm run build:aws` y publicará solo `dist`. Define `VITE_VEREDICTO_URL` con la salida HTTPS de la API en Ohio, incluida la ruta `/veredicto`. Para revisar la interfaz sin API puedes usar `npm run build` y `npm run preview`. La vista previa carece del adaptador local. Consulta [las instrucciones de despliegue](docs/AWS.md).
+**En AWS.** [Amplify Hosting](https://main.dfyau3mddz1ki.amplifyapp.com/) sirve el contenido de `dist`. La libreta envía el informe por HTTPS a API Gateway y la función Lambda devuelve el veredicto. La [plantilla SAM](aws/template.yaml) define el backend en Ohio. La publicación es manual y usa `npm run build:aws` con la URL de la API. Consulta [las instrucciones de despliegue](docs/AWS.md).
 
 ### Dónde hacer cada cambio
 
@@ -162,7 +164,7 @@ Los recorridos comprueban movimiento, diálogos, foco de la consola, informes, r
 
 - El progreso pertenece a cada navegador. No hay sincronización entre dispositivos.
 - Las pruebas táctiles simulan tamaños y orientación en Edge. Queda validar el teclado virtual y las áreas seguras en dispositivos físicos, incluido Safari en iOS. El límite configurado de 32 FPS no garantiza una velocidad sostenida en todos los equipos.
-- La publicación en AWS, la comprobación de CORS y una partida completa desde el dominio público siguen pendientes.
+- La demo pública depende de la vigencia y los créditos del plan gratuito de AWS. El modo local funciona sin una cuenta de AWS.
 
 ## Autor y créditos
 
