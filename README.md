@@ -41,6 +41,8 @@ Abre [el juego local](http://127.0.0.1:5174/) y mantén la terminal abierta. Sel
 
 Para jugar en local basta con dejar `VITE_VEREDICTO_URL` vacía, como en [.env.example](.env.example). La libreta mostrará **Ensayo local**. Vite busca `python` en Windows y `python3` en otros sistemas. Si usas otro intérprete, define `PYTHON` en tu terminal antes de iniciar Vite.
 
+En el menú, el auditor se ajusta los auriculares cuando NULL interrumpe la transmisión del auditorio. Para mantener la portada estática, activa la opción de reducir movimiento en tu dispositivo.
+
 ## Controles
 
 En **celular o tableta**, desliza el mando circular para caminar. Toca el botón de acción al acercarte a un personaje o a la computadora. En la terminal, toca el campo, escribe un comando y pulsa **↵**. También puedes insertar un ejemplo desde **Guía**, completarlo con **Tab** o recuperar comandos con **↑** y **↓**. Abre **Libreta** para preparar el informe. Puedes girar la pantalla durante la investigación.
@@ -123,7 +125,7 @@ flowchart TD
 | [dev](dev) y [aws](aws) | Adaptador de desarrollo, infraestructura y validación en Python. |
 | [arte/originales](arte/originales) y [public/assets](public/assets) | PNG maestros y copias WebP que recibe el navegador. |
 
-Los gráficos de distribución ocupan **5,47 MB** incluidas las nuevas animaciones de NULL y Custodia. Los escenarios se cargan a demanda y las texturas exclusivas se liberan al cambiar de expediente. El [proceso de arte](docs/Arte.md) explica cómo regenerar las imágenes y cómo se animan Mara y Honey Bear.
+Los gráficos de distribución ocupan **5,83 MB**. El fondo y las cuatro poses del menú suman 358 KB. La portada carga la hoja de NULL después de mostrar los controles. Los escenarios se cargan a demanda y las texturas exclusivas se liberan al cambiar de expediente. El [proceso de arte](docs/Arte.md) explica cómo regenerar las imágenes y cómo se animan el auditor, Mara y Honey Bear.
 
 ## Pruebas
 
@@ -144,6 +146,7 @@ npm test
 node tests/progreso.mjs
 node tests/custodia.mjs
 node tests/null.mjs
+node tests/portada.mjs
 node tests/adaptable.mjs
 node tests/memoria.mjs
 node tests/reloj.mjs
