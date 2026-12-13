@@ -46,7 +46,7 @@ async function sala(fallo = false) {
   await foto('limite')
   assert.match(await leer('#accion'),/portátil/)
   await tecla('t')
-  if (fallo) { await ver('#recargar'); await page.unroute('**/assets/puertas.png'); await click('#recargar') }
+  if (fallo) { await ver('#recargar'); await page.unroute('**/assets/puertas.webp'); await click('#recargar') }
   await ver('#orden')
   assert.equal(await page.locator('#orden:focus').count(),1)
   console.log('Sala, pausa, Lina y conexión OK')
@@ -97,7 +97,7 @@ try {
   await click('#musica')
   await click('#creditos')
   await click('#volver')
-  await page.route('**/assets/puertas.png', route => route.abort())
+  await page.route('**/assets/puertas.webp', route => route.abort())
   await sala(true)
   await click('#manualDigital')
   await foto('manual-digital')
