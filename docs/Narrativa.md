@@ -46,3 +46,11 @@ Victoria. «R17 era una sola solicitud. El kiosco volvió a enviarla y el servid
 **En la terminal.** La carpeta recepcion contiene el inventario y una entrega que enlaza con Leo. El sensor distingue la prueba de sonido del ensayo. La bóveda muestra el acta F08 del primer caso, un envío del programa y otro del padrón. Hay que identificar el ensayo por su hora, contrastar el destino autorizado y justificar qué operación requiere una pausa. El archivo de entrega y el manual aportan contexto. El informe pide tres evidencias distintas y tres datos además de la hipótesis.
 
 **Cierre.** Ante un error Mara indica qué dato conviene revisar. Si el auditor acierta, V3 muestra el envío pausado y el que continúa. Cambian las luces, suena una melodía y Mara celebra el cierre de la feria. La campaña conserva los tres expedientes para repetirlos.
+
+## Hilo común de la campaña · NØ
+
+1. **Marcador.** Una silueta interrumpe la pantalla de resultados. La publicación se produjo antes de la consulta de NØ. Se confirma el error de la tarjeta y queda abierta la pregunta de por qué otra sesión buscó Inscripciones.
+2. **Inscripciones.** La señal aparece durante el atasco. El registro documenta que NØ consultó el destino del padrón. Al recuperar ese documento, el auditor recibe el mensaje «Vas aprendiendo, auditor». La repetición de turnos sigue siendo un problema de idempotencia.
+3. **Custodia.** La campana corresponde al ensayo. El registro de V3 vincula el envío no autorizado con la sesión de NULL. La decisión debe proteger el padrón y mantener el programa en curso. Una vez validado el informe, la escena representa el aislamiento de esa sesión en el mundo digital.
+
+La identidad es la del avatar dentro del juego. Las horas de los registros y el destino de cada envío sustentan la decisión. La captura se puede omitir o repetir. El cierre suma las estadísticas de la última victoria de cada caso.

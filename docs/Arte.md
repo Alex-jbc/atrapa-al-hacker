@@ -2,17 +2,27 @@
 
 ## Recursos de distribución
 
-Los 22 PNG maestros se conservan en [arte/originales](../arte/originales). El juego utiliza 20 imágenes WebP en [public/assets](../public/assets). La puerta y la hoja de poses iniciales se conservan como referencia. Las versiones animadas ocupan su lugar en el juego.
+Los 27 PNG maestros se conservan en [arte/originales](../arte/originales). El juego utiliza 25 imágenes WebP en [public/assets](../public/assets). La puerta y la hoja de poses iniciales se conservan como referencia. Las versiones animadas ocupan su lugar en el juego.
 
-El conjunto de gráficos de distribución pasó de 31 995 655 a 4 690 082 bytes. Son tamaños en disco de la carpeta completa. La descarga de una partida depende de los casos que se abran y de la caché.
+La primera optimización redujo los recursos de 31 995 655 a 4 690 082 bytes. Las cinco imágenes de esta fase añaden 784 412 bytes, para un total de 5 474 494 bytes. Son tamaños en disco de la carpeta completa. La descarga de una partida depende de los casos que se abran y de la caché.
 
 Para regenerar los WebP, instala FFmpeg con libwebp, asegúrate de que `ffmpeg` esté en el PATH o define la variable `FFMPEG` con la ruta al ejecutable. Ejecuta `node tools/optimizar.mjs` desde la raíz. El script sobrescribe las copias para web. El desarrollo habitual y la compilación usan los WebP del repositorio y no requieren FFmpeg.
 
-Los fondos se ajustan al lienzo de 1280 × 720. Las portadas miden 576 × 576, salvo la de Custodia, de 960 × 960, que también se usa para el osito. Las hojas de personajes conservan dimensiones, transparencia y coordenadas de recorte. El motor libera las texturas y animaciones exclusivas al pasar a otro caso.
+Los fondos se ajustan al lienzo de 1280 × 720. Las portadas miden 576 × 576, salvo la de Custodia, de 960 × 960, que conserva el original de la portada del osito. Las hojas anteriores conservan dimensiones, transparencia y coordenadas de recorte. El motor libera las texturas y animaciones exclusivas al pasar a otro caso.
 
 ## Custodia
 
-[La sala](../src/casos/custodia/custodia.ts) se dibuja una vez por carga a 640 × 360. El oso procede de la portada. La abeja tiene dos cuadros de 18 × 14 y [Mara](../src/casos/custodia/mara.ts) comparte diez cuadros de 80 × 80 entre la sala y los diálogos. Consulta la tableta, habla, parpadea y saluda.
+[La sala](../src/casos/custodia/custodia.ts) combina un fondo WebP de 1280 × 720 con circuitos, rótulos, luces, hélices, plantas y personajes independientes. [Mara](../src/casos/custodia/mara.ts) y Honey Bear usan nuevas hojas ilustradas. Los originales de esta fase se generaron con asistencia de IA y se pueden volver a convertir con `node tools/optimizar.mjs --custodia`.
+
+| Recurso | Disposición web | Contenido |
+| --- | --- | --- |
+| [Mara](../public/assets/caso-03/mara.webp) | 3 × 2, cuadros de 288 px | Reposo, parpadeo, voz, lectura, alarma y saludo. |
+| [Honey Bear](../public/assets/caso-03/bear.webp) | 2 × 2, cuadros de 224 px | Espera, orejas caídas, sobresalto y celebración. |
+| [NULL](../public/assets/caso-03/null.webp) | 3 × 2, cuadros de 224 px | Desafío, guiño, señal, dos pasos de carrera y captura. Se comparte entre los tres casos. |
+| [Custodia](../public/assets/caso-03/custodia.webp) | 1280 × 720 | Sala sin personajes ni textos. |
+| [Celebración](../public/assets/caso-03/fiesta.webp) | 960 × 480 | Retrato de grupo. Se solicita al completar el caso 03. |
+
+[Las interferencias](../src/motor/intrusion.ts) se limitan a las pantallas. [La captura](../src/casos/custodia/captura.ts) usa el reloj de Phaser, la puerta de la terminal y los sprites del auditor. Las barras de la jaula se trazan en el juego. El botón **Ver captura** repite la animación sin volver a consultar el veredicto.
 
 [Las señales](../src/casos/custodia/senales.ts) cambian cada 145 ms. Un pulso recorre el camino al siguiente puesto. La placa cambia al leerla y el panel refleja el estado de los envíos. Las señales ayudan a orientarse y no intervienen en las colisiones ni en el veredicto.
 
