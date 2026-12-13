@@ -1,8 +1,9 @@
-import { defineConfig } from 'vite'
+import { defineConfig, normalizePath } from 'vite'
 import { execFile } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const adaptador = fileURLToPath(new URL('./dev/veredicto.py', import.meta.url))
+const raiz = normalizePath(fileURLToPath(new URL('./', import.meta.url)))
 
 export default defineConfig({
   // El navegador puede reutilizar el motor cuando solo cambia el juego.
@@ -10,7 +11,8 @@ export default defineConfig({
     rollupOptions: { output: { manualChunks: { phaser: ['phaser'] } } }
   },
   server: {
-    fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/aws/**', '**/revision/**', '**/*.zip', '**/tmp/**', '**/dev/**', '**/docs/*.md', '**/*.docx'] }
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem,key}', '**/.git/**', '**/.aws-sam/**', '**/*.zip', '**/*.docx',
+      ...['aws/**','revision/**','tmp/**','dev/**','docs/*.md'].map(p=>raiz+p)] }
   },
   plugins: [{
     name: 'veredicto-local',
