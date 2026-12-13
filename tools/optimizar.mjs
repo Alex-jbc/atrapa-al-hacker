@@ -17,13 +17,16 @@ for (const ruta of readdirSync(origen,{recursive:true})) {
   // Alinear ojos, manos y pies antes de reducir cada hoja a celdas cuadradas.
   // Mara tiene 480 px entre centros. Honey Bear tiene 602 px entre centros.
   const edicion = {
+    'menu/auditorio.png':'scale=1280:720:flags=lanczos,format=yuv420p',
+    'menu/auditor.png':'scale=928:464:flags=lanczos,format=yuva420p',
     'caso-03/custodia.png':'scale=1280:720:flags=lanczos,format=yuv420p',
     'caso-03/mara.png':'crop=1440:1024:66:0,scale=864:576:flags=lanczos,format=yuva420p',
     'caso-03/bear.png':'crop=1204:1204:22:4,scale=448:448:flags=lanczos,format=yuva420p',
     'caso-03/null.png':'scale=672:448:flags=lanczos,format=yuva420p',
     'caso-03/fiesta.png':'scale=960:480:flags=lanczos,format=yuva420p'
   }
-  if(process.argv.includes('--custodia') && !edicion[nombre])continue
+  if(process.argv.includes('--custodia') && !nombre.startsWith('caso-03/'))continue
+  if(process.argv.includes('--menu') && !nombre.startsWith('menu/'))continue
   const filtro = edicion[nombre] ?? (ancho ? 'scale='+ancho+':'+(fondo?720:ancho)+':flags=lanczos,format=yuv420p' : 'format=yuva420p')
   mkdirSync(dirname(salida),{recursive:true})
   execFileSync(process.env.FFMPEG || 'ffmpeg',[
