@@ -1,14 +1,14 @@
 # El atasco de K2
 
-[Hoja de poses](../public/assets/caso-02/reacciones.png)
+[Hoja de poses](../arte/originales/caso-02/reacciones.png)
 
-La herramienta integrada de generación de imágenes creó la hoja nueva a partir de [estudiantes.png](../public/assets/caso-02/estudiantes.png). El original sigue en uso antes del incidente y durante el desenlace.
+La herramienta integrada de generación de imágenes creó la hoja nueva a partir de [estudiantes.png](../arte/originales/caso-02/estudiantes.png). El original sigue en uso antes del incidente y durante el desenlace.
 
-La hoja de 1536 × 1024 contiene dos filas de cuatro recortes. La primera muestra el susto y la segunda, la espera. Cada columna conserva el orden de la fila de K2. El atlas de src/atlas.json ancla cada personaje en los pies. La animación mueve solo el dibujo y conserva sus colisiones.
+La hoja de 1536 × 1024 contiene dos filas de cuatro recortes. La primera muestra el susto y la segunda, la espera. Cada columna conserva el orden de la fila de K2. El atlas de src/casos/inscripciones/atlas.json ancla cada personaje en los pies. La animación mueve solo el dibujo y conserva sus colisiones.
 
 El atasco comienza después del primer turno. Los saltos se encadenan desde la estudiante más cercana a la impresora. Al regresar de la terminal o continuar una investigación con la avería ya guardada, se recupera la espera. Al resolver el caso, los estudiantes reaccionan con alivio y la fila avanza.
 
-El follaje de ambas salas se dibuja con una tira compartida de 24 cuadros en src/systems/ambiente.ts. Las luces usan la misma textura para tres lámparas. No se alteraron los fondos originales.
+El follaje de ambas salas se dibuja con una tira compartida de 24 cuadros en src/motor/ambiente.ts. Las luces usan la misma textura para tres lámparas. No se alteraron los fondos originales.
 
 Para comprobar ambas salas con el servidor local en marcha, ejecuta `node tests/ambiente.mjs` y después `node tests/progreso.mjs`. Las pruebas usan un perfil de navegador aislado.
 

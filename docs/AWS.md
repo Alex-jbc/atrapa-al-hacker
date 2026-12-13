@@ -16,8 +16,8 @@ Trabaja desde el repositorio clonado o extrae el paquete de despliegue en un dir
 | amplify.yml | Instala dependencias, comprueba la variable pública, compila y publica dist. |
 | package.json, package-lock.json | Scripts y versiones para npm ci. |
 | tsconfig.json, vite.config.ts, index.html | Compilación estricta, configuración de Vite y entrada web. |
-| src/systems/veredicto.ts | Cliente HTTP del juego. Recibe una señal de cancelación de libreta.ts. |
-| src/, public/assets/ | Motor, escenas, datos jugables y recursos originales de la interfaz. |
+| src/servicios/veredicto.ts | Cliente HTTP del juego. Recibe una señal de cancelación de libreta.ts. |
+| src/, public/assets/ | Motor, escenas, datos jugables y recursos WebP para el navegador. |
 | dev/veredicto.py | Adaptador de desarrollo que llama al controlador sin usar AWS. |
 | tests/ | Pruebas locales del backend y recorridos de navegador. |
 | .env.example | Una URL pública vacía para desarrollo local. |
