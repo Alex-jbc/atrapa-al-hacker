@@ -64,6 +64,10 @@ button{touch-action:manipulation}
   .compacta .barra{left:60px;justify-content:space-between}
   .compacta .barra button{flex:auto;padding:7px;font-size:clamp(17px,5vw,21px)}
 }
+@media(max-height:240px){
+  .compacta #ui #consola{top:52px;left:4px}
+  .compacta #ui #consola .linea{gap:2px}
+}
 @media(max-height:300px){
   .compacta #atajos,.compacta #ui[data-escena="Digital"] #mando{display:none}
   .compacta #consola{padding:7px}

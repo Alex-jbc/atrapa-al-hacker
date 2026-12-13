@@ -219,14 +219,16 @@ export class Digital extends Phaser.Scene {
   }
 
   private guardar(ruta: string) {
+    // En pantalla compacta el registro ya confirma la lectura.
+    if(compacta()) return
     const hoja = document.createElement('div')
     hoja.className = 'hoja-dorada'
     const aviso = document.createElement('div')
     aviso.className = 'pista-nueva'
     aviso.textContent = '✓ ' + ruta.split('/').pop()
     ui.append(hoja,aviso)
-    hoja.onanimationend = () => hoja.remove()
-    aviso.onanimationend = () => aviso.remove()
+    hoja.onanimationend = hoja.onanimationcancel = () => hoja.remove()
+    aviso.onanimationend = aviso.onanimationcancel = () => aviso.remove()
   }
 
   private puerta(nombre: string) {
