@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { mando } from '../interfaz/mando'
 import { archivo, montarCustodia } from '../casos/custodia/custodia'
 import { ambiente } from '../motor/ambiente'
 import { abrirPortatil, celebrar, reflejos } from '../casos/marcador/efectosSala'
@@ -20,6 +21,7 @@ const compartidas = {
 }
 
 export class Sala extends Phaser.Scene {
+  private eje!: ReturnType<typeof mando>
   private jugador!: Phaser.GameObjects.Sprite
   private sombra!: Phaser.GameObjects.Ellipse
   private teclas!: Record<string, Phaser.Input.Keyboard.Key>
@@ -74,6 +76,7 @@ export class Sala extends Phaser.Scene {
     pantalla(this, `<div class="caso marco"><i>CASO 0${p.casoId+1}</i>${p.caso.title}</div>
       ${this.tercero ? '<div class="turnos" role="status">'+(p.desenlace?'T09 en pausa':'Dos envíos activos')+'</div>' : this.segundo ? '<div class="turnos" aria-label="Panel de turnos"></div>' : `<div class="equipo azul">AZUL<span>${p.desenlace ? 1 : 3}</span></div>
       <div class="equipo verde">VERDE<span>${p.desenlace ? 3 : 1}</span></div>`}
+      <button class="tactil" id="pausar" aria-label="Pausar">Ⅱ</button>
       <button id="pruebas"><kbd>F</kbd> Pistas · ${p.pistas.size}</button>
       <button id="accion" class="marco"></button>
       <div id="destino">${p.hablo ? '▼' : '!'}</div>
@@ -92,11 +95,17 @@ export class Sala extends Phaser.Scene {
       el('accion').classList.add('boton-kit')
       ui.querySelector('.turnos')!.textContent = p.desenlace ? 'Atendiendo 81 · Siguiente 84' : '81 · 82 · 83'
     }
+    const capa=document.createElement('div')
+    capa.className='marcas'
+    ui.querySelectorAll('.equipo,#destino,#testigo').forEach(elemento=>capa.append(elemento))
+    ui.prepend(capa)
+    this.eje=mando(this)
+    el('pausar').onclick=()=>this.accion('escape')
     el('pruebas').onclick = () => this.accion('f')
     el('accion').onclick = () => this.accion(this.cercaMostrador() || this.cercaTestigo() || this.cercaOso() ? 'e' : 't')
     if (p.desenlace && p.casoId>0) {
       this.modo = 'fin'
-      ui.querySelectorAll('#destino,#accion,.controles,#pruebas').forEach(e=>e.remove())
+      ui.querySelectorAll('#destino,#accion,.controles,#pruebas,#mando,#pausar').forEach(e=>e.remove())
       this.time.delayedCall(1850,()=>this.final())
     }
     else if (p.desenlace) this.final()
@@ -123,7 +132,7 @@ export class Sala extends Phaser.Scene {
     const buscarOso = this.tercero && hablo && !this.partida.testigo
     const aviso = this.cercaMostrador() ? '<kbd>E</kbd> Hablar con '+quien :
       this.cercaOso() ? '<kbd>E</kbd> Leer placa de Honey Bear' :
-      buscarOso ? '← Revisa el osito con E' :
+      buscarOso ? '← Revisa el osito' :
       this.cercaTestigo() ? '<kbd>E</kbd> Hablar con la estudiante' :
       !hablo ? 'Habla con '+quien+' →' : this.cercaTerminal() ? '<kbd>T</kbd> Abrir portátil' :
       this.tercero ? 'Acércate al panel V3' : this.segundo ? 'Acércate al kiosco K2' : 'Acércate al marcador'
@@ -141,6 +150,7 @@ export class Sala extends Phaser.Scene {
   private cerrar() {
     if (this.modo==='pausa') {
       this.time.paused=false
+      this.asesor.anims.resume()
       this.tweens.resumeAll()
       this.partida.suspender(false)
     }
@@ -203,6 +213,7 @@ export class Sala extends Phaser.Scene {
       this.modo = 'pausa'
       p.suspender(true)
       this.time.paused=true
+      this.asesor.anims.pause()
       this.tweens.pauseAll()
       panel(`<h2>Pausa</h2><p>${p.caso.goal}</p><button id="seguir">Continuar</button>
         <button id="salir">Volver al menú</button>`)
@@ -214,7 +225,7 @@ export class Sala extends Phaser.Scene {
 
   private final() {
     this.modo = 'fin'
-    ui.querySelectorAll('#destino,#accion,.controles,#pruebas').forEach(e => e.remove())
+    ui.querySelectorAll('#destino,#accion,.controles,#pruebas,#mando,#pausar').forEach(e => e.remove())
     const p = this.partida
     const fin = panel(`<h2>¡Caso resuelto!</h2><p id="desenlace"></p>
       <div id="resumen" hidden></div>
@@ -258,8 +269,8 @@ export class Sala extends Phaser.Scene {
   update(_tiempo: number, delta: number) {
     if (this.modo === 'conexion' || this.modo === 'carga') return
     const { W, A, S, D } = this.teclas
-    const x = Number(D.isDown) - Number(A.isDown)
-    const y = Number(S.isDown) - Number(W.isDown)
+    const x = this.eje.x || Number(D.isDown) - Number(A.isDown)
+    const y = this.eje.y || Number(S.isDown) - Number(W.isDown)
     const p = this.partida
     if (this.modo || (!x && !y)) {
       if (this.caminando) { this.caminando = false; p.guardar() }

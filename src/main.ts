@@ -6,11 +6,10 @@ import { Menu } from './scenes/Menu'
 import { Digital } from './scenes/Digital'
 import { Sala } from './scenes/Sala'
 
-function ajustarPantalla() {
-  document.documentElement.style.setProperty('--escala', String(Math.min(innerWidth / 1280, innerHeight / 720)))
-}
-ajustarPantalla()
-window.addEventListener('resize', ajustarPantalla)
+import { configurarVista } from './interfaz/pantalla'
+import './interfaz/adaptable.css'
+
+configurarVista()
 window.addEventListener('keydown', iniciarAudio)
 window.addEventListener('pointerdown', iniciarAudio)
 

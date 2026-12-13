@@ -25,7 +25,8 @@ export function abrirGuia(escena: Phaser.Scene, lugar: Lugar, continuar: (ejempl
   const capa = panel(`
     <header><h2>Guía del auditor</h2><span>FERIA UNIVERSITARIA &nbsp; / &nbsp; 0${id+1}</span></header>
     <div class="manual">
-      <section><h3>En la sala</h3>
+      <section><div class="tactil ayuda-movil">Desliza el mando para caminar. Toca la acción al acercarte. En la terminal, toca el campo de texto y usa ↵ para ejecutar. Abre Libreta para enviar el informe.</div>
+        <h3>En la sala</h3>
         <div><kbd>W A S D</kbd> Camina hasta ${['Lina','Leo','Mara'][id]}.</div>
         <div><kbd>E</kbd> ${id===2 ? 'Habla con Mara y lee la placa.' : id ? 'Habla con Leo o la estudiante.' : 'Habla con ella.'}</div>
         <div><kbd>T</kbd> Abre el portátil junto al ${id===2 ? 'panel V3' : id ? 'puesto K2' : 'marcador'}.</div>
@@ -78,5 +79,5 @@ export function abrirGuia(escena: Phaser.Scene, lugar: Lugar, continuar: (ejempl
   capa.querySelectorAll<HTMLButtonElement>('[data-ejemplo]').forEach(b => {
     b.onclick = () => { limpiar(); const ejemplo = ejemplos[Number(b.dataset.ejemplo)]; continuar(ejemplo[2] ?? ejemplo[0]) }
   })
-  el('continuar').focus()
+  el('continuar').focus({preventScroll:true})
 }

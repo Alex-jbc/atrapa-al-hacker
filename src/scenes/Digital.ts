@@ -1,4 +1,6 @@
 import Phaser from 'phaser'
+import { mando } from '../interfaz/mando'
+import { compacta } from '../interfaz/pantalla'
 import { cielo } from '../motor/cielo'
 import { retorno } from '../motor/retorno'
 import { completar, Historial } from '../juego/edicion'
@@ -15,6 +17,7 @@ const imagenes = { puerta:'puertas.webp', archivos:'archivos.webp' }
 
 export class Digital extends Phaser.Scene {
   private p!: Partida
+  private eje!: ReturnType<typeof mando>
   private avatar!: Phaser.GameObjects.Sprite
   private objetos!: Phaser.GameObjects.Container
   private puertas = new Map<string,Phaser.GameObjects.Sprite>()
@@ -66,12 +69,18 @@ export class Digital extends Phaser.Scene {
         frames:['cerrada','desbloqueada','entreabierta','abierta'].map(frame=>({key:'puerta',frame}))})
     }
     pantalla(this, `<h2 class="terminal">&gt;_ TERMINAL</h2>
-      <div id="duda" hidden aria-hidden="true">?</div>
+      <div class="marcas"><div id="duda" hidden aria-hidden="true">?</div></div>
       <div class="barra"><button id="manualDigital">Guía</button> <button id="pistas"></button> <button id="sala"><kbd>T</kbd> Volver</button></div>
       <div id="guia" class="marco"></div>
       <section id="consola" class="marco"><div id="registro" role="log"></div>
       <div class="linea"><span id="ruta"></span><input aria-label="Comando" id="orden" autocomplete="off"
-      autocapitalize="off" spellcheck="false" maxlength="100"></div></section>`, e => this.teclado(e))
+      autocapitalize="off" autocorrect="off" enterkeyhint="go" spellcheck="false" maxlength="100">
+        <button class="tactil" id="ejecutar" aria-label="Ejecutar comando">↵</button></div>
+        <div class="tactil" id="atajos"><button id="autocompletar">Tab</button>
+        <button id="anterior" aria-label="Comando anterior">↑</button>
+        <button id="posterior" aria-label="Comando siguiente">↓</button>
+        <button id="ocultar">Ocultar teclado</button></div></section>`, e => this.teclado(e))
+    this.eje=mando(this)
     this.duda = el('duda')
     this.ocultarDuda = undefined
     this.entrada = el<HTMLInputElement>('orden')
@@ -87,14 +96,27 @@ export class Digital extends Phaser.Scene {
     }
     el('sala').onclick = () => this.volver()
     el('pistas').onclick = () => this.informe()
-    el('consola').onclick = () => { if (!this.ocupado) this.entrada.focus() }
+    el('consola').onclick = e => {
+      if (!this.ocupado && !(e.target as HTMLElement).closest('button,#registro')) this.entrada.focus()
+    }
+    el('ejecutar').onclick=()=>{ if(!this.ocupado) this.procesar() }
+    el('ocultar').onclick=()=>this.entrada.blur()
+    for (const id of ['autocompletar','anterior','posterior']) {
+      el(id).onclick=()=>{
+        if(this.ocupado) return
+        if(id==='autocompletar') {
+          if(completar(p,this.entrada,s=>this.escribir(s,'anterior'))) this.historial.soltar()
+        } else this.historial.navegar(this.entrada,id==='anterior'?-1:1)
+        this.entrada.focus({preventScroll:true})
+      }
+    }
     this.entrada.onfocus = this.entrada.onblur = () => {
       if (this.entrada.isConnected) this.guia()
     }
     this.dibujar()
     this.escribir(p.stats.comandos ? 'Sesión recuperada · help para ver comandos.' :
-      'Escribe ls y pulsa Enter para descubrir las puertas. Usa help para ver ejemplos.')
-    this.entrada.focus()
+      `Escribe ls y pulsa ${compacta() ? '↵' : 'Enter'} para descubrir las puertas. Usa help para ver ejemplos.`)
+    if (!compacta()) this.entrada.focus()
     this.cameras.main.fadeIn(220)
     this.events.once('shutdown',() => {
       this.puertas.clear()
@@ -149,7 +171,7 @@ export class Digital extends Phaser.Scene {
     el('guia').innerHTML = escribiendo ? '<kbd>Esc</kbd> Controlar al auditor　·　Después, <kbd>F</kbd> Informe' :
       '<kbd>W A S D</kbd> Mover　<kbd>Enter</kbd> Escribir　<kbd>F</kbd> Informe　<kbd>T</kbd> Sala'
     el('pistas').textContent = 'Libreta · ' + p.pistas.size
-    this.entrada.placeholder = escribiendo ? 'Escribe un comando…' : 'Pulsa Enter para escribir'
+    this.entrada.placeholder = compacta() ? 'Comando…' : escribiendo ? 'Escribe un comando…' : 'Pulsa Enter para escribir'
   }
 
   private escribir(texto: string, clase = '') {
@@ -302,8 +324,8 @@ export class Digital extends Phaser.Scene {
   update(_time: number, delta: number) {
     if (this.ocupado) return
     const {W,A,S,D} = this.teclas
-    const x = +D.isDown - +A.isDown
-    const y = +S.isDown - +W.isDown
+    const x = this.eje.x || +D.isDown - +A.isDown
+    const y = this.eje.y || +S.isDown - +W.isDown
     if (document.activeElement === this.entrada || (!x && !y)) {
       this.postura.reposar(this.fila,delta)
       return
