@@ -2,7 +2,7 @@
 
 La demo tiene tres expedientes. El navegador guarda la partida y envía únicamente el informe a la API. En desarrollo, Vite pasa ese informe a Python local. En producción, Amplify Hosting sirve el juego y API Gateway HTTP llama a Lambda. El paquete no despliega recursos por sí solo.
 
-**Estado** · Se probó el controlador en local. Quedan pendientes la validación con SAM CLI, el despliegue autorizado, la configuración de la URL real y una partida en el dominio público. No se ha creado infraestructura en AWS con esta entrega.
+**Estado local** · Se probaron el controlador y la compilación de Vite. Se validó y empaquetó la plantilla en local con SAM CLI 1.175.0 para Ohio (`us-east-2`). Quedan pendientes la autorización, la verificación de permisos de creación, el despliegue, la URL real y los recorridos desde el dominio de Amplify.
 
 ## Estructura del proyecto
 
@@ -12,7 +12,8 @@ Trabaja desde el repositorio clonado o extrae el paquete de despliegue en un dir
 | --- | --- |
 | aws/template.yaml | Plantilla SAM. Define la API HTTP, CORS, Lambda y la salida VeredictoUrl. |
 | aws/veredicto/lambda_function.py | Punto de entrada lambda_function.lambda_handler. Usa la biblioteca estándar de Python. |
-| aws/veredicto/soluciones.json | Reglas y desenlaces privados. Debe permanecer junto al controlador. |
+| aws/veredicto/soluciones.json | Reglas y desenlaces del servidor. El repositorio público permite leerlos. Se excluyen de dist. |
+| tools/validar-api.mjs | Comprueba el endpoint de Ohio antes de compilar para Amplify. |
 | amplify.yml | Instala dependencias, comprueba la variable pública, compila y publica dist. |
 | package.json, package-lock.json | Scripts y versiones para npm ci. |
 | tsconfig.json, vite.config.ts, index.html | Compilación estricta, configuración de Vite y entrada web. |
@@ -36,9 +37,11 @@ No hay requirements.txt porque el controlador solo importa json y pathlib. La co
 
 En desarrollo basta con dejar VITE_VEREDICTO_URL vacía. Vite lee la variable al iniciar o compilar. Tras cambiarla reinicia el servidor o recompila. La compilación local sin URL muestra «API sin configurar» al enviar. Los secretos de AWS se gestionan fuera del proyecto y nunca se asignan a variables VITE_.
 
+Amplify ejecuta `npm run build:aws`. Exporta la variable en el entorno del proceso antes de ejecutar este comando. Solo admite `https://<id>.execute-api.us-east-2.amazonaws.com/veredicto` para esta pila. Una URL con formato correcto todavía requiere una prueba de conexión desde el dominio real.
+
 ## 1. Verificar sin conexión a AWS
 
-Utiliza Node.js 22.12 o posterior, npm y Python 3. Para SAM utiliza un entorno compatible con el runtime python3.13 de la plantilla.
+Utiliza Node.js 22.12 o posterior, npm y Python 3. Para SAM utiliza un entorno compatible con el runtime python3.13 de la plantilla. En PowerShell puedes fijar `$env:SAM_CLI_TELEMETRY='0'` para desactivar la telemetría de SAM.
 
 ```sh
 npm ci
@@ -51,6 +54,7 @@ Abre http://127.0.0.1:5174/. La libreta debe indicar «Ensayo local». En otra t
 
 ```sh
 npm test
+node tests/adaptador.mjs
 node tests/progreso.mjs
 node tests/custodia.mjs
 node tests/escenarios.mjs
@@ -72,7 +76,7 @@ Los índices casoId e hipotesis empiezan en cero. evidencias es una lista de rut
 | casoId | Caso | Evidencias | comparacion |
 | --- | --- | --- | --- |
 | 0 | El marcador corrupto | 2 | Se omite. |
-| 1 | Una fila interminable | 3 | Operación, número de reintentos y turno del primero. El juego exige los tres campos. Lambda conserva compatibilidad con clientes antiguos que omiten la lista. |
+| 1 | Una fila interminable | 3 | Obligatoria. Operación, número de reintentos y turno del primer reintento. Omitir la comparación devuelve 400. |
 | 2 | El osito de miel | 3 | Obligatoria. Inicio del ensayo HH:MM, destino autorizado de V3 y hora del envío elegido HH:MM. |
 
 Ejemplo de informe válido con una hipótesis equivocada
@@ -91,24 +95,30 @@ Una respuesta correcta incluye correcto verdadero, motivo correcto y el desenlac
 
 Un formato inválido o pruebas duplicadas devuelven 400 con un campo error. El controlador rechaza otros métodos con 405 si llegan a la función. La API solo tiene la ruta POST y CORS. El adaptador local también devuelve 413 para informes de más de 4096 caracteres, 415 si falta el tipo JSON, 503 si Python falla y 502 si su respuesta no se puede leer.
 
-## 3. Preparar y desplegar con autorización
+## 3. Preparar la pila en local
+
+Con SAM CLI y Python 3.13, desde la raíz, ejecuta estos pasos después de `npm run build`. La última prueba compara el contenido del paquete con el código fuente, revisa los tres expedientes y comprueba que los desenlaces no están en el frontend.
+
+```sh
+sam validate --lint --template-file aws/template.yaml --region us-east-2
+sam build --template-file aws/template.yaml --region us-east-2
+node tests/infraestructura.mjs
+```
+
+Si se usa uv en lugar de una instalación global, sustituye `sam` por `uvx --python 3.13 --from aws-sam-cli==1.175.0 sam`. La carpeta `.aws-sam` es local. La función usa la biblioteca estándar y no necesita dependencias externas.
+
+## 4. Desplegar solo con autorización
 
 1. Revisa permisos, región, presupuesto y el perfil local de AWS. El despliegue puede generar costes. La API es pública y CORS no autentica clientes. La plantilla configura cinco solicitudes por segundo y ráfagas de diez, sin garantizar un límite de gasto.
 2. Tras la autorización, prepara Amplify Hosting y obtén el origen exacto para la rama. Si el primer build se inicia sin VITE_VEREDICTO_URL, amplify.yml lo detiene deliberadamente.
-3. Desde la raíz del proyecto, valida y compila la plantilla con SAM CLI.
+3. Comprueba el dominio real de la rama, la salida del paso local y los permisos para S3, IAM, CloudFormation, API Gateway, Lambda y CloudWatch Logs. Comprueba que el plan gratuito sigue activo y los créditos disponibles. El grupo de registros de Lambda conserva siete días. La retención limita el almacenamiento y no impone un tope de gasto.
+4. Sustituye el origen de ejemplo y el perfil si corresponde. Revisa el conjunto de cambios antes de ejecutarlo. SAM puede crear un bucket de artefactos durante este paso.
 
 ```sh
-sam validate --lint --template-file aws/template.yaml
-sam build --template-file aws/template.yaml
+sam deploy --guided --confirm-changeset --region us-east-2 --profile atrapa-al-hacker --stack-name atrapa-al-hacker --template-file .aws-sam/build/template.yaml --parameter-overrides OrigenJuego=https://ejemplo.amplifyapp.com
 ```
 
-4. Sustituye el origen de ejemplo. Confirma la pila, la región, el rol y el conjunto de cambios antes de crear recursos.
-
-```sh
-sam deploy --guided --template-file .aws-sam/build/template.yaml --parameter-overrides OrigenJuego=https://ejemplo.amplifyapp.com
-```
-
-5. Copia VeredictoUrl desde las salidas de la pila a VITE_VEREDICTO_URL en Amplify. Configura la raíz de la aplicación donde está package.json y vuelve a compilar. Para carga manual configura primero la variable en tu terminal, compila y comprime solo el contenido de dist, con index.html en la raíz.
+5. Copia VeredictoUrl desde las salidas de la pila a VITE_VEREDICTO_URL en Amplify. Configura la raíz de la aplicación donde está package.json y vuelve a compilar. Para carga manual configura primero la variable en tu terminal, ejecuta `npm run build:aws` y comprime solo el contenido de dist, con index.html en la raíz. Conserva el ZIP de fuentes fuera del alojamiento público.
 6. Desde el dominio HTTPS revisa OPTIONS y POST en la pestaña Red. Comprueba que la libreta indique «API remota». Prueba un error, un reintento y la resolución de los tres casos. Contrasta las invocaciones con CloudWatch. Si cambia el dominio, modifica OrigenJuego y vuelve a desplegar la pila.
 7. Al terminar la evaluación revisa el consumo y, con autorización, retira los recursos que ya no uses, incluyendo alojamiento, pila, artefactos y registros retenidos.
 
