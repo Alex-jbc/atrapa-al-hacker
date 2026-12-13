@@ -169,6 +169,7 @@ export class Sala extends Phaser.Scene {
       panel(`<h2>Honey Bear · HB</h2><p>En la placa se lee «Soy el osito de prácticas». Al dorso, una nota de Mara dice «Anota cuándo empieza el ensayo. El reloj de V3 y el mío marcan la misma hora».</p>
         <button id="seguir">Entendido　[E]</button>`)
       p.testigo = true
+      this.events.emit('placa')
       p.guardar()
       this.aviso = ''
       el('seguir').onclick = () => this.cerrar()

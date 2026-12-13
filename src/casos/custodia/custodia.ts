@@ -1,5 +1,6 @@
 import type Phaser from 'phaser'
 import { campana } from '../../motor/musica'
+import { circuitos, instalarSenales } from './senales'
 import { crearMara } from './mara'
 import type { Partida } from '../../juego/partida'
 
@@ -98,6 +99,7 @@ function fondo(scene:Phaser.Scene) {
   for(const x of [195,433]){
     for(let i=0;i<7;i++)r(x,198+i*18,11,3,'#73d6fc55')
   }
+  circuitos(c)
   sala.refresh()
   // Silueta de la portada aprobada. El marco del oso se reutiliza al reanudar.
   const hb=scene.textures.createCanvas('osoHB',296,338)!
@@ -124,14 +126,14 @@ export function montarCustodia(scene:Phaser.Scene,p:Partida) {
     scene.add.text(x,y,s,{fontFamily:'"Jersey 10", monospace',fontSize:t+'px',color}).setOrigin(.5)
   rotulo(640,88,'CUSTODIA   /   V3',36)
   rotulo(640,131,cerrado?'T09 EN PAUSA':'2 ENVÍOS ACTIVOS',39,cerrado?'#68ffb4':'#ffce54')
-  const estado=rotulo(640,171,cerrado?'T04   ·   EN CURSO':p.testigo?'HB   ·   PLACA LEÍDA':'HB   ·   ALERTA',29,cerrado?'#64fff2':'#ff8894')
+  const estado=rotulo(640,171,cerrado?'T04   ·   EN CURSO':p.testigo?'HB   ·   PLACA LEÍDA':'HB   ·   ALERTA',29,cerrado || p.testigo?'#64fff2':'#ff8894')
   rotulo(238,317,'HONEY BEAR',33,'#ffcf67')
   rotulo(238,342,'HB   /   01',21)
   rotulo(1032,309,'MARA',34)
   rotulo(1032,335,'CUSTODIA',21,'#d6bcff')
   const oso=scene.add.image(238,276,'osoHB').setOrigin(.5,1).setScale(.47)
-  scene.tweens.add({targets:oso,angle:3,y:272,duration:1450,yoyo:true,repeat:-1,ease:'Sine.easeInOut'})
-  const piloto=scene.add.rectangle(238,224,9,9,cerrado?0x50ffcb:0xff4a55)
+  scene.tweens.add({targets:oso,angle:3,duration:1450,yoyo:true,repeat:-1,ease:'Sine.easeInOut'})
+  const piloto=scene.add.rectangle(240,224,9,9,cerrado || p.testigo?0x50ffcb:0xff4a55)
   scene.tweens.add({targets:piloto,alpha:.12,duration:480,yoyo:true,repeat:-1})
   if (cerrado || !p.testigo) scene.time.delayedCall(430,()=>campana(cerrado))
   if (cerrado) {
@@ -142,31 +144,15 @@ export function montarCustodia(scene:Phaser.Scene,p:Partida) {
         delay:j*51,duration:1480,ease:'Quad.easeIn',onComplete:()=>papel.destroy()})
     }
   }
-  const luces=scene.add.graphics()
-  let i=0
-  scene.time.addEvent({delay:210,loop:true,callback:()=>{
-    luces.clear()
-    i++
-    // La luz del suelo marca el siguiente puesto. Cambia de sentido al leer la placa.
-    if (!cerrado) {
-      const objetivo = !p.hablo ? 1032 : p.testigo ? 640 : 238
-      for(let j=0;j<3;j++){
-        const t=((i+j+12)%15)/15
-        const x=Math.round(640+(objetivo-640)*t)
-        const y=Math.round(550-160*t)
-        luces.fillStyle(p.hablo?0x52fff0:0xffd851,(j+1)*.22).fillRect(x-9,y,18,3)
-      }
-    }
-    for(let j=0;j<8;j++){
-      const x=j<4 ? 4+j*54 : 585-(j-4)*54
-      const y=17+j%4*5
-      const fila=(i+j*3)%6
-      luces.fillStyle(0x75fff5,.9).fillRect((x+21+i%4*5)*2,(y+17+14*fila)*2,6,8)
-    }
-    for(const x of [385,871]){
-      luces.fillStyle(cerrado?0x49ffb1:0xff525f,i%8<4?.9:.34).fillRect(x,185,24,13)
-    }
-    if (p.testigo && !cerrado && estado.text!=='HB   ·   PLACA LEÍDA') estado.setText('HB   ·   PLACA LEÍDA')
-  }})
+  instalarSenales(scene,p)
+  const leerPlaca=()=>{
+    estado.setText('HB   ·   PLACA LEÍDA').setColor('#64fff2')
+    piloto.setFillStyle(0x50ffcb)
+    scene.tweens.add({targets:oso,y:254,duration:180,ease:'Quad.easeOut',yoyo:true})
+  }
+  if(!cerrado && !p.testigo) {
+    scene.events.once('placa',leerPlaca)
+    scene.events.once('shutdown',()=>scene.events.off('placa',leerPlaca))
+  }
   return crearMara(scene)
 }

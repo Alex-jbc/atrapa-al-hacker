@@ -3,7 +3,7 @@ import type Phaser from 'phaser'
 // Retrato en una cuadrícula de 80 px. La misma hoja se usa en sala y diálogo.
 export function crearMara(scene:Phaser.Scene) {
   if (!scene.textures.exists('mara')) {
-    const hoja=scene.textures.createCanvas('mara',400,80)!
+    const hoja=scene.textures.createCanvas('mara',800,80)!
     const c=hoja.getContext()
     const tinta='#110b27',piel='#d77b51',luz='#ffb477',pelo='#33204c',brillo='#724072'
     const oro='#ffd250',turquesa='#52fff0'
@@ -17,7 +17,9 @@ export function crearMara(scene:Phaser.Scene) {
         caja(x-radio,y+f,radio*2+1,1,color)
       }
     }
-    for(let n=0;n<5;n++){
+    for(let n=0;n<10;n++){
+      const leyendo=n>=5 && n<=7
+      const saludo=n>=8
       c.setTransform(1,0,0,1,n*80,0)
       // Chaqueta de custodia, cuello, cordón y tarjeta de identificación.
       ovalo(40,75,26,22,tinta)
@@ -29,6 +31,8 @@ export function crearMara(scene:Phaser.Scene) {
         caja(51-i,58+i,4,3,turquesa)
       }
       caja(34,70,12,10,tinta); caja(36,72,8,7,oro);caja(37,74,6,2,'#fffbd6')
+      c.save()
+      if(leyendo)c.translate(1,2)
       // Moño alto con cinta, reflejos y mechones.
       ovalo(54,13,16,13,tinta);ovalo(54,13,13,11,pelo)
       ovalo(51,8,9,5,brillo);caja(48,4,8,2,'#bc6b95')
@@ -55,9 +59,13 @@ export function crearMara(scene:Phaser.Scene) {
         caja(x-6,33,11,2,'#58263e')
         caja(x-10,37,20,10,tinta);caja(x-8,36,16,13,tinta)
         caja(x-8,38,16,8,'#ffdb9d');caja(x-6,46,12,1,piel)
-        if(n===1 || n===4) {
+        if(n===1 || n===4 || saludo) {
           caja(x-4,43,8,2,tinta)
-          if(n===4)caja(x-2,41,4,2,tinta)
+          if(n===4 || saludo)caja(x-2,41,4,2,tinta)
+        } else if(leyendo) {
+          caja(x,41,6,5,tinta);caja(x+1,41,2,2,'white')
+          const dx=x-8+(n-5)*5
+          for(let i=0;i<4;i++)caja(dx+3-i,38+2*i,2,2,'#a7fffb')
         } else {
           caja(x-3,39,6,7,tinta);caja(x-2,39,2,2,'#ffffff');caja(x-1,44,3,2,'#79354a')
         }
@@ -66,19 +74,40 @@ export function crearMara(scene:Phaser.Scene) {
       }
       caja(35,52,8,2,'#6b2638')
       if(n===2 || n===3){ovalo(39,53,4,n===3?3:2,tinta);caja(37,54,5,2,'#fc8087')}
-      if(n===4){caja(34,51,11,4,tinta);caja(35,51,9,2,'#fffde6')}
+      if(n===4 || saludo){caja(34,51,11,4,tinta);caja(35,51,9,2,'#fffde6')}
+      c.restore()
+      // La mano izquierda sube para saludar al completar la investigación.
+      if(saludo) {
+        const x=n===8 ? 9 : 15
+        ovalo(17,70,9,10,tinta);ovalo(17,70,7,8,'#315195')
+        caja(x-3,57,10,13,tinta);caja(x-1,58,6,10,turquesa)
+        ovalo(x,54,7,8,tinta);ovalo(x,54,5,6,luz)
+        ovalo(x+5,56,3,4,tinta);ovalo(x+5,56,2,2,luz)
+        for(let i=0;i<3;i++)caja(x-4+i*3,48,1,4,piel)
+      }
       // Tableta y pulgar.
+      if(leyendo)c.translate(-5,n===5?-4:-9)
       caja(49,63,25,17,tinta);caja(51,65,21,15,'#324a82')
       caja(52,65,19,2,turquesa);caja(59,71,5,5,turquesa)
       ovalo(71,75,5,5,tinta);ovalo(71,75,3,3,luz)
+      if(leyendo) {
+        const x=n===7?50:46
+        caja(x-5,76,12,13,tinta);caja(x-3,78,8,11,'#315195')
+        ovalo(x,75,6,5,tinta);ovalo(x,75,4,3,luz)
+        caja(x,68,5,7,tinta);caja(x+1,69,3,6,luz)
+        if(n===7) {
+          caja(57,73,9,2,'white');caja(60,70,3,8,'white')
+          caja(50,62,23,1,turquesa)
+        }
+      }
       hoja.add(n,0,n*80,0,80,80)
     }
     c.resetTransform()
     hoja.refresh()
-    for(const [nombre,poses] of [['espera',[0,1,0]],['habla',[0,2,3,2,0,1,2,0]],['celebra',[4,4,0,4]]] as const){
+    for(const [nombre,poses] of [['espera',[0,1,0,0,5,6,6,7,7,6,7,6,5,1,0]],['habla',[0,2,3,2,0,1,2,0]],['celebra',[4,8,8,9,9,8,8,9,9,4,0,4]]] as const){
       scene.anims.create({key:'mara-'+nombre,frameRate:8,repeat:-1,repeatDelay:nombre==='habla'?0:2350,
         frames:poses.map(frame=>({key:'mara',frame}))})
     }
   }
-  return scene.add.sprite(1032,271,'mara',0).setOrigin(.5,1).setScale(1.32).play('mara-espera')
+  return scene.add.sprite(1032,271,'mara',0).setOrigin(.5,1).setScale(1.48).play('mara-espera')
 }
