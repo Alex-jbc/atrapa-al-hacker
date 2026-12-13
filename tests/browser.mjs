@@ -1,9 +1,9 @@
 import { chromium } from 'playwright-core'
 import { mkdir } from 'node:fs/promises'
 
-export async function navegador() {
+export async function navegador(opciones = {}) {
   const browser = await chromium.launch({ channel: process.env.BROWSER || 'msedge', headless: true })
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, ...opciones })
   const errores = []
   page.on('pageerror', e => { errores.push(e.message); console.error(e.message) })
   page.setDefaultTimeout(45000)
