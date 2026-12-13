@@ -6,8 +6,7 @@ frontend:
         - npm ci
     build:
       commands:
-        - test -n "$VITE_VEREDICTO_URL"
-        - npm run build
+        - npm run build:aws
   artifacts:
     baseDirectory: dist
     files:
