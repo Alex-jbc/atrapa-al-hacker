@@ -64,6 +64,13 @@ export class Digital extends Phaser.Scene {
       archivos.add('txt',0,109,28,704,837)
       archivos.add('log',0,959,28,704,837)
     }
+    // Phaser ejecuta los listeners en orden. Desconectar blur antes de que
+    // pantalla retire la guía y el campo que aún puede tener el foco.
+    this.events.once('shutdown',() => {
+      this.puertas.clear()
+      this.entrada.onfocus = this.entrada.onblur = null
+      this.ocultarDuda = undefined
+    })
     pantalla(this, `<h2 class="terminal">&gt;_ TERMINAL</h2>
       <div class="marcas"><div id="duda" hidden aria-hidden="true">?</div></div>
       <div class="barra"><button id="manualDigital">Guía</button> <button id="pistas"></button> <button id="sala"><kbd>T</kbd> Volver</button></div>
@@ -118,11 +125,6 @@ export class Digital extends Phaser.Scene {
     }
     if (!compacta()) this.entrada.focus()
     this.cameras.main.fadeIn(220)
-    this.events.once('shutdown',() => {
-      this.puertas.clear()
-      this.entrada.onfocus = this.entrada.onblur = null
-      this.ocultarDuda = undefined
-    })
   }
 
   private teclado(e: KeyboardEvent) {

@@ -29,6 +29,9 @@ export class Partida {
   listado = false
   ocultos = false
   pistas = new Map<string,string>()
+  // Solo las lecturas parciales necesitan metadatos. Los guardados antiguos
+  // contenían únicamente rutas y ya mostraban esos archivos completos.
+  parciales = new Map<string,{lineas:number[], conteos:string[]}>()
   seleccion = new Set<string>()
   hipotesis = -1
   comparacion = ['','','']
@@ -46,6 +49,22 @@ export class Partida {
   get historial() { return historial[this.casoId] }
   get total() { return Object.values(this.caso.rooms).reduce((n,r) => n+Object.keys(r).length,0) }
   get cantidad() { return this.caso.requiredEvidenceCount ?? 2 }
+
+  registrar(ruta:string, contenido:string, indices:number[], conteo?:string) {
+    if (this.pistas.has(ruta) && !this.parciales.has(ruta)) return
+    const todas = contenido.split('\n')
+    const previo = this.parciales.get(ruta)
+    const lineas = [...new Set([...(previo?.lineas ?? []), ...indices])].sort((a,b)=>a-b)
+    if (lineas.length === todas.length) {
+      this.parciales.delete(ruta)
+      this.pistas.set(ruta,contenido)
+      return
+    }
+    const conteos = previo?.conteos ?? []
+    if (conteo && !conteos.includes(conteo)) conteos.push(conteo)
+    this.parciales.set(ruta,{lineas,conteos})
+    this.pistas.set(ruta,[...conteos,...lineas.map(i=>todas[i])].join('\n'))
+  }
 
   private reloj(activo:boolean) {
     const ahora = performance.now()
@@ -93,7 +112,7 @@ export class Partida {
   copia() {
     const {casoId,x,y,fila,hablo,testigo,digital,directorio,listado,ocultos,hipotesis,stats} = this
     return {casoId,x,y,fila,hablo,testigo,digital,directorio,listado,ocultos,hipotesis,stats,comparacion:this.comparacion,averia:this.averia,
-      pistas:[...this.pistas.keys()], seleccion:[...this.seleccion]}
+      pistas:[...this.pistas.keys()], parciales:Object.fromEntries(this.parciales), seleccion:[...this.seleccion]}
   }
 }
 
@@ -143,7 +162,18 @@ function recuperar(d:ReturnType<Partida['copia']>) {
   for (const ruta of d.pistas) {
     const [dir,nombre] = ruta.split('/')
     comprobar(ruta===dir+'/'+nombre && Object.hasOwn(p.caso.rooms,dir) && Object.hasOwn(p.caso.rooms[dir],nombre))
-    p.pistas.set(ruta,p.caso.rooms[dir][nombre])
+    const contenido = p.caso.rooms[dir][nombre]
+    const parcial = d.parciales?.[ruta]
+    if (!parcial) p.pistas.set(ruta,contenido)
+    else {
+      const {lineas,conteos} = parcial
+      const total = contenido.split('\n').length
+      comprobar(Array.isArray(lineas) && lineas.every(i=>Number.isInteger(i) && i>=0 && i<total))
+      comprobar(Array.isArray(conteos) && conteos.every(c=>typeof c==='string' && c.length>0))
+      comprobar(lineas.length+conteos.length>0)
+      p.registrar(ruta,contenido,lineas)
+      for (const c of conteos) p.registrar(ruta,contenido,[],c)
+    }
   }
   comprobar(d.seleccion.every(r=>p.pistas.has(r)))
   p.seleccion = new Set(d.seleccion)

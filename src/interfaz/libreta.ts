@@ -46,13 +46,17 @@ export function libreta(scene: Phaser.Scene, p: Partida, cerrar: () => void) {
         <details><summary>Necesito una pista</summary>${p.casoId && p.stats.intentos ? apoyo : p.caso.hint}</details>
       </div>
       <div><h3>Adjunta ${n===2 ? "dos":"tres"} pruebas · <span id="contador"></span></h3>
-        ${[...p.pistas].map(([ruta,contenido])=>`<label><input type="checkbox" value="${ruta}"
-          ${p.seleccion.has(ruta) ? 'checked' : ''}><span><strong>${ruta}</strong>${contenido}</span></label>`).join('') ||
+        ${[...p.pistas.keys()].map(ruta=>`<label><input type="checkbox" value="${ruta}"
+          ${p.seleccion.has(ruta) ? 'checked' : ''}><span><strong>${ruta}${p.parciales.has(ruta) ? ' · Parcial' : ''}</strong></span></label>`).join('') ||
           `<p>${tercero ? 'Habla con Mara y revisa la placa de Honey Bear.' : p.casoId ? 'Habla con Leo y visita K2.' : 'Habla con Lina y usa el portátil junto al marcador.'} Lee archivos con cat o busca coincidencias con grep.</p>`}
       </div>
     </div>
     <footer><div id="respuesta" role="status"></div><button id="enviar">Enviar informe</button></footer>`)
   capa.classList.add('libreta')
+  // Un conteo incluye el término escrito. Insertarlo siempre como texto.
+  capa.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach(c=>{
+    c.nextElementSibling!.append(p.pistas.get(c.value)!)
+  })
   if (p.casoId) capa.classList.add('segundo')
   if (tercero) capa.classList.add('custodia')
   const enviar = el<HTMLButtonElement>('enviar')
@@ -97,7 +101,8 @@ export function libreta(scene: Phaser.Scene, p: Partida, cerrar: () => void) {
     limpiar()
     fondo.forEach(n => n.inert = false)
     capa.remove()
-    cerrar()
+    // Un veredicto favorable cambia de escena. Solo restaurar el foco al cancelar.
+    if (!p.desenlace) cerrar()
   }
   function tecla(e: KeyboardEvent) {
     if (e.key === 'Escape' || e.key.toLowerCase() === 'f') {

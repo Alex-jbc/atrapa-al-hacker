@@ -35,14 +35,16 @@ export function ejecutar(p: Partida, comando: string): Resultado {
     if (!Object.hasOwn(salas,dir) || !Object.hasOwn(salas[dir],archivo)) return error('Archivo inexistente.')
     const contenido = salas[dir][archivo]
     const patron = contar ? args[1] : arg
-    const texto = orden === 'cat' ? contenido : contenido.split('\n')
-      .filter(linea => linea.toLowerCase().includes(patron.toLowerCase())).join('\n')
+    const lineas = contenido.split('\n')
+    const indices = lineas.flatMap((linea,i)=>
+      orden==='cat' || linea.toLowerCase().includes(patron.toLowerCase()) ? [i] : [])
+    const texto = indices.map(i=>lineas[i]).join('\n')
     if (!texto) return {texto:contar ? '0 líneas coincidentes.' : 'Sin coincidencias. Prueba cat ' + nombre}
     const ruta = dir + '/' + archivo
     const nueva = !p.pistas.has(ruta)
-    if (nueva) p.pistas.set(ruta,contenido)
-    const cantidad = texto.split('\n').length
-    return {texto:contar ? cantidad+(cantidad===1 ? ' línea coincidente.' : ' líneas coincidentes.') : texto,
+    const resumen = indices.length+(indices.length===1 ? ' línea coincidente.' : ' líneas coincidentes.')
+    p.registrar(ruta,contenido,contar ? [] : indices,contar ? patron+' · '+resumen : undefined)
+    return {texto:contar ? resumen : texto,
       archivo:nueva ? ruta : undefined}
   }
   return error('Comando o argumentos desconocidos.')
