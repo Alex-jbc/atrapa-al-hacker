@@ -5,7 +5,7 @@ const oro=0xffcf47,menta=0x53ffe8,coral=0xff5378
 // Las mismas coordenadas a media resolución sirven para el cobre y el pulso.
 const rutas=[
   [[320,228],[259,228],[237,206],[135,206],[119,190]],
-  [[320,228],[320,172]],
+  [[320,228],[320,182]],
   [[320,228],[381,228],[403,206],[500,206],[516,190]]
 ]
 
@@ -25,7 +25,7 @@ export function circuitos(c:CanvasRenderingContext2D) {
   }
   c.save()
   // Reflejos bajo los puestos, impresos una única vez sobre el suelo.
-  for(const [x,y,color] of [[119,183,'#ffa230'],[320,166,'#24dfff'],[516,181,'#8952ff']] as const){
+  for(const [x,y,color] of [[119,183,'#ffa230'],[320,175,'#24dfff'],[516,181,'#8952ff']] as const){
     c.save()
     c.translate(x,y);c.scale(1,.54)
     const halo=c.createRadialGradient(0,0,1,0,0,100)
@@ -63,10 +63,10 @@ export function circuitos(c:CanvasRenderingContext2D) {
       panal(x,320+(i%2)*6,11,'#8d5ede55',.6)
     }
     // Marco de los dos canales de envío de la pantalla central.
-    for(const x of [320+143*d,320+112*d]){
-      c.fillStyle='#0a0721';c.fillRect(x-5,42,10,66)
-      c.fillStyle='#713fc7';c.fillRect(x-4,43,8,64)
-      c.fillStyle='#100f3a';c.fillRect(x-3,44,6,62)
+    for(const x of [320+78*d]){
+      c.fillStyle='#0a0721';c.fillRect(x-5,49,10,56)
+      c.fillStyle='#713fc7';c.fillRect(x-4,50,8,54)
+      c.fillStyle='#100f3a';c.fillRect(x-3,51,6,52)
     }
   }
   const foco=c.createRadialGradient(119,104,18,119,104,55)
@@ -97,7 +97,7 @@ function abeja(scene:Phaser.Scene) {
     }
     hoja.refresh()
   }
-  const sprite=scene.add.image(151,182,'abeja',0).setScale(2)
+  const sprite=scene.add.image(143,182,'abeja',0).setScale(2)
   scene.tweens.add({targets:sprite,y:151,duration:1020,ease:'Sine.easeInOut',repeat:-1,yoyo:true})
   return sprite
 }
@@ -113,13 +113,13 @@ export function instalarSenales(scene:Phaser.Scene,p:Partida) {
     const color=cerrado || p.testigo ? menta : oro
     // Chispas del sensor. La placa reconoce la lectura con un visto verde.
     for(let k=0;k<5;k++) {
-      const fase=(i+k*7)%23,x=k%2 ? 316+k*4 : 134+k*7
+      const fase=(i+k*7)%23,x=k%2 ? 305+k*4 : 128+k*7
       const y=265-fase*4
       g.fillStyle(color,Math.sin(fase*Math.PI/23))
       g.fillRect(x-4,y,10,2).fillRect(x,y-4,2,10)
     }
     if(p.testigo || cerrado) {
-      g.lineStyle(4,menta).beginPath().moveTo(303,341).lineTo(309,347).lineTo(320,334).strokePath()
+      g.lineStyle(4,menta).beginPath().moveTo(285,333).lineTo(291,339).lineTo(302,326).strokePath()
     }
     if(!cerrado) {
       const ruta=rutas[!p.hablo?2:p.testigo?1:0]
@@ -131,20 +131,23 @@ export function instalarSenales(scene:Phaser.Scene,p:Partida) {
       }
     }
     // Dos flujos independientes. Al cerrar el caso uno queda en pausa.
-    for(const [x,pausa] of [[416,false],[864,cerrado]] as const){
+    for(const [x,pausa] of [[484,false],[796,cerrado]] as const){
       for(let j=0;j<8;j++){
-        g.fillStyle(pausa?oro:menta,pausa ? .24 : 1-((i+j+(x===416?0:4))%8)*.11)
-        g.fillRect(x-4,93+14*j,8,8)
+        g.fillStyle(pausa?oro:menta,pausa ? .24 : 1-((i+j+(x===484?0:4))%8)*.11)
+        g.fillRect(x-4,107+12*j,8,8)
       }
       if(pausa)g.fillStyle(oro).fillRect(x-6,136,4,18).fillRect(x+2,136,4,18)
     }
-    for(let j=0;j<8;j++){
-      const x=j<4 ? 4+j*54 : 585-(j-4)*54
-      const y=17+j%4*5
-      const fila=(Math.floor(i/2)+j*3)%6
-      g.fillStyle(0x75fff5,.9).fillRect((x+21+i%4*5)*2,(y+17+14*fila)*2,6,8)
+    const servidores=[68,157,268,988,1102,1212]
+    for(const [j,x] of servidores.entries()){
+      const fila=(Math.floor(i/2)+j*3)%7
+      g.fillStyle(i%3===j%3?oro:menta,.95).fillRect(x+i%3*10,120+19*fila,7,6)
     }
-    for(const x of [354,926])g.fillStyle(cerrado?menta:coral,i%10<5?.85:.34).fillRect(x-5,94,10,112)
+    for(const lado of [0,1]){
+      const cable=(i*9)%68
+      g.fillStyle(menta).fillRect(lado?1262-cable:cable,341,12,5)
+    }
+    for(const x of [353,930])g.fillStyle(cerrado?menta:coral,i%10<5?.85:.34).fillRect(x-3,121,6,92)
     i++
   }
   actualizar()

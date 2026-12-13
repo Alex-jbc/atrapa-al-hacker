@@ -59,3 +59,11 @@ export function campana(fin:boolean) {
   const ahora = contexto.currentTime
   motivo.forEach((tono,i)=>nota(tono,ahora+i*.165,.32,.07))
 }
+
+// La firma de NULL y la respuesta del auditor comparten el volumen del juego.
+export function pulsoNull(resuelto=false) {
+  if (!contexto || musica.silencio) return
+  const ahora=contexto.currentTime
+  const tonos=resuelto ? [57,64,69,72,76,81] : [61,73,60,42,37]
+  tonos.forEach((midi,i)=>nota(midi,ahora+i*(resuelto ? .116:.065),resuelto ? .38:.16,.076))
+}

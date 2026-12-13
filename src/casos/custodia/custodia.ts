@@ -1,158 +1,117 @@
 import type Phaser from 'phaser'
+import type { Partida } from '../../juego/partida'
 import { campana } from '../../motor/musica'
+import { follaje } from '../../motor/ambiente'
+import { dividir } from '../../motor/intrusion'
 import { circuitos, instalarSenales } from './senales'
 import { crearMara } from './mara'
-import type { Partida } from '../../juego/partida'
 
-export const archivo = {portadaHB:'covers/case-03-cover.webp'}
+export const archivo = {custodia:'caso-03/custodia.webp',osoHB:'caso-03/bear.webp',mara:'caso-03/mara.webp'}
 
-// Elementos estáticos a media resolución. Las luces, rótulos y actores son independientes.
-function fondo(scene:Phaser.Scene) {
-  if(scene.textures.exists('custodia')) return
-  const sala=scene.textures.createCanvas('custodia',640,360)!
-  const c=sala.getContext()
-  const tinta='#070720',azul='#25489f',violeta='#6941bb',menta='#33f5fb',oro='#ffb837'
-  function r(x:number,y:number,w:number,h:number,color:string) {
-    c.fillStyle=color;c.fillRect(x,y,w,h)
+function maquinaria(scene:Phaser.Scene,cerrado:boolean) {
+  follaje(scene)
+  const macetas=scene.add.graphics()
+  for(const x of [147,1133]) {
+    const y=592
+    macetas.fillStyle(0x110a31).fillRect(x-35,y-7,70,56)
+    macetas.fillStyle(0x956cea).fillRect(x-31,y-4,62,50)
+    macetas.fillStyle(0x31205c).fillRect(x-25,y+2,54,41)
+    macetas.fillStyle(0x4c318a).fillRect(x-23,y+5,42,31)
+    macetas.fillStyle(0xb689ff).fillRect(x-30,y+6,3,32).fillRect(x-33,y+40,65,3)
+    macetas.fillStyle(0x1a1334).fillRect(x-37,y-12,74,15).fillRect(x-15,y+19,29,10)
+    macetas.fillStyle(0x61ffe5).fillRect(x-34,y-8,68,4).fillRect(x-11,y+22,22,4)
+    macetas.fillStyle(0xede6ff).fillRect(x-34,y-9,59,2).fillRect(x-11,y+22,14,1)
+    macetas.fillStyle(0x100927).fillRect(x-37,y+44,74,5)
   }
-  function metal(x:number,y:number,w:number,h:number,tono=violeta) {
-    r(x-2,y-2,w+4,h+4,tinta); r(x,y,w,h,tono)
-    r(x+1,y,w-2,1,'#bf9fff');r(x,y+1,1,h-1,'#9787ff')
-    r(x+w-3,y+2,3,h-2,'#301861');r(x+3,y+h-3,w-5,3,'#251154')
-    r(x+4,y+4,w-9,h-9,tinta)
-  }
-  function luz(x:number,y:number,w:number,h:number,color=menta) {
-    c.shadowColor=color;c.shadowBlur=8;r(x,y,w,h,color);c.shadowBlur=0
-    r(x,y,w,1,'#e9ffff')
-  }
-  function cable(puntos:number[][],color:string) {
-    c.lineJoin='round'
-    c.beginPath()
-    for (const [x,y] of puntos)c.lineTo(x,y)
-    for(const [ancho,tono] of [[10,tinta],[6,'#046686'],[3,color]] as const){
-      c.lineWidth=ancho;c.strokeStyle=tono;c.stroke()
+  const hojas=[147,1133].map((x,i)=>scene.add.image(x,586,'brisa',i*7).setOrigin(.5,43/46)
+    .setScale(2).setFlipX(i===1))
+  // Un rotor compartido por las dos torres en primer plano.
+  if(!scene.textures.exists('turbina')){
+    const t=scene.textures.createCanvas('turbina',36,36)!
+    const c=t.getContext()
+    c.translate(18,18)
+    for(let j=0;j<6;j++){
+      c.fillStyle='#7456cd';c.fillRect(2,-3,11,5);c.fillRect(8,-6,6,4)
+      c.fillStyle='#73efff';c.fillRect(7,-1,6,2)
+      c.rotate(Math.PI/3)
     }
-    c.setLineDash([1,9]);c.lineWidth=6;c.strokeStyle='#0a204c';c.stroke();c.setLineDash([])
+    c.resetTransform()
+    t.refresh()
   }
-  r(0,0,640,360,'#0c1134')
-  for(let x=0;x<640;x+=32){
-    r(x,0,29,135,'#1d2154');r(x+2,0,23,124,'#131137')
-    r(x,127,24,2,azul)
+  const ventiladores=[51,1229].map(x=>{
+    scene.add.circle(x,613,37,0x0c092d).setStrokeStyle(4,0x9976ff)
+    const aspas=scene.add.image(x,613,'turbina').setScale(2)
+    scene.add.circle(x,613,8,0x151035).setStrokeStyle(3,0x48dfec)
+    return aspas
+  })
+  let paso=0
+  scene.time.addEvent({delay:145,loop:true,callback:()=>{
+    paso++
+    hojas.forEach((h,i)=>h.setFrame((paso+7*i)%24))
+    ventiladores.forEach(v=>v.angle+=cerrado?7:17)
+  }})
+  // El color de la sala recupera el turquesa al resolver el informe.
+  const emergencia=scene.add.rectangle(640,360,1280,720,0xff226e,1).setAlpha(0)
+  if(!cerrado)scene.tweens.add({targets:emergencia,alpha:.105,delay:750,duration:720,
+    repeat:-1,yoyo:true,repeatDelay:1450,ease:'Sine.easeInOut'})
+  for(const x of [234,640,1044]){
+    const luz=scene.add.rectangle(x,40,109,7,cerrado?0x49ffde:0xff3578).setAlpha(.15)
+    const suelo=scene.add.rectangle(x,388,75,4,cerrado?0x49ffde:0xff3578).setAlpha(.07)
+    scene.tweens.add({targets:luz,alpha:.9,duration:810,repeat:-1,yoyo:true,repeatDelay:350})
+    scene.tweens.add({targets:suelo,y:422,alpha:.39,scaleX:.24,duration:1370,repeat:-1,yoyo:true})
   }
-  for(const x of [58,211,427,579])cable([[x,-6],[x,29],[x+16,45],[x+16,136]],menta)
-  // Baldosas en perspectiva con reflejos de las hileras de servidores.
-  const suelo=c.createLinearGradient(0,131,0,360)
-  suelo.addColorStop(0,'#103f83');suelo.addColorStop(.44,'#302263');suelo.addColorStop(1,'#100d37')
-  c.fillStyle=suelo;c.fillRect(0,131,640,230)
-  for(const x of [45,117,184,256,385,459,521,598]){
-    const g=c.createLinearGradient(x-35,0,x+35,0)
-    g.addColorStop(0,'#34eaff00');g.addColorStop(.5,x===117?'#ffa93945':'#26ecff33');g.addColorStop(1,'#922aff00')
-    c.fillStyle=g;c.fillRect(x-35,132,70,228)
-    for(let i=0;i<12;i++)r(x-21+(i*17)%20,150+i*14,19+i%5,2,'#c5c5ff13')
-  }
-  for(let i=-9;i<=9;i++){
-    c.beginPath();c.moveTo(320+i*40,131);c.lineTo(320+i*86,360)
-    c.lineWidth=2;c.strokeStyle='#110e3e';c.stroke();c.lineWidth=.6;c.strokeStyle='#5161b6';c.stroke()
-  }
-  for(const y of [137,149,166,189,218,255,301,357]){
-    r(0,y,640,2,tinta);r(0,y+2,640,1,'#495cb3')
-  }
-  function rack(x:number,y:number,w:number,h:number) {
-    metal(x,y,w,h,azul)
-    luz(x+6,y+6,w-13,3)
-    for(let j=0;j<Math.floor((h-17)/14);j++){
-      const yy=y+13+j*14
-      r(x+6,yy,w-13,12,'#162054');r(x+7,yy,w-16,1,'#5245a8')
-      for(let k=0;k<4;k++)r(x+9+k*3,yy+3,2,6,tinta)
-      for(let k=0;k<4;k++)r(x+w-30+k*5,yy+4,3,4,(k+j)%5===0?oro:'#21bcdd')
-    }
-  }
-  for(let i=0;i<4;i++){
-    rack(4+i*54,17+i*5,51,131-i*5)
-    rack(585-i*54,17+i*5,51,131-i*5)
-  }
-  for(const x of [17,180,438,605]){
-    r(x,0,13,154,tinta);r(x+2,0,8,152,'#2d1f68')
-    luz(x+4,0,3,141);metal(x-4,140,21,16)
-  }
-  // Pantalla central, consola y pedestal de Honey Bear.
-  metal(225,19,190,96);metal(231,25,178,84,azul)
-  for(let j=32;j<102;j+=4)r(238,j,164,1,'#102343')
-  for(const x of [234,403])luz(x,40,2,53)
-  metal(249,113,142,52);metal(255,117,130,27,azul)
-  for(let i=0;i<3;i++)for(let j=0;j<19;j++)r(271+j*5,122+i*5,4,3,i===2 ? '#b67aff':'#738ee3')
-  r(300,132,39,3,menta);luz(260,149,118,3)
-  for(let i=0;i<17;i++)r(263+i*7,157,4,3,i%3===0?oro:violeta)
-  metal(62,137,114,45);luz(65,137,107,3,oro)
-  metal(450,128,132,52);luz(451,130,127,3)
-  for(let i=0;i<8;i++){
-    r(461+i*4,140,2,28,'#253379');r(544+i*4,140,2,28,'#253379')
-  }
-  for(const x of [0,640]){
-    const d=x===0?1:-1
-    cable([[x,185],[x+d*37,185],[x+d*67,155]],menta)
-    rack(x===0?-5:551,272,94,107)
-    cable([[x,243],[x+d*23,243],[x+d*45,265],[x+d*45,360]],menta)
-    metal(x===0?74:551,265,15,95)
-    luz(x===0?78:555,272,5,76)
-  }
-  for(const x of [195,433]){
-    for(let i=0;i<7;i++)r(x,198+i*18,11,3,'#73d6fc55')
-  }
-  circuitos(c)
-  sala.refresh()
-  // Silueta de la portada aprobada. El marco del oso se reutiliza al reanudar.
-  const hb=scene.textures.createCanvas('osoHB',296,338)!
-  const ctx=hb.getContext()
-  ctx.scale(.5,.5)
-  ctx.translate(-338,-365)
-  ctx.beginPath()
-  for(const [x,y] of [[450,585],[401,560],[379,526],[378,474],[393,446],[430,420],[474,410],
-    [515,418],[546,437],[592,425],[650,422],[677,424],[698,397],[746,380],[794,392],[827,422],
-    [840,463],[830,499],[804,528],[813,595],[797,637],[755,682],[812,707],[866,746],[905,801],
-    [912,844],[894,880],[906,937],[892,991],[858,1026],[769,1029],[710,1000],[594,996],[553,1028],
-    [439,1028],[392,995],[372,935],[384,883],[354,847],[365,794],[411,743],[471,705],[524,692],
-    [479,660],[455,625]])ctx.lineTo(x,y)
-  ctx.closePath();ctx.clip()
-  ctx.drawImage(scene.textures.get('portadaHB').getSourceImage() as HTMLImageElement,0,0,1254,1254)
-  hb.refresh()
 }
 
 export function montarCustodia(scene:Phaser.Scene,p:Partida) {
-  fondo(scene)
-  scene.add.image(640,360,'custodia').setScale(2)
   const cerrado=!!p.desenlace
-  const rotulo=(x:number,y:number,s:string,t:number,color='#64fff2')=>
-    scene.add.text(x,y,s,{fontFamily:'"Jersey 10", monospace',fontSize:t+'px',color}).setOrigin(.5)
-  rotulo(640,88,'CUSTODIA   /   V3',36)
-  rotulo(640,131,cerrado?'T09 EN PAUSA':'2 ENVÍOS ACTIVOS',39,cerrado?'#68ffb4':'#ffce54')
-  const estado=rotulo(640,171,cerrado?'T04   ·   EN CURSO':p.testigo?'HB   ·   PLACA LEÍDA':'HB   ·   ALERTA',29,cerrado || p.testigo?'#64fff2':'#ff8894')
-  rotulo(238,317,'HONEY BEAR',33,'#ffcf67')
-  rotulo(238,342,'HB   /   01',21)
-  rotulo(1032,309,'MARA',34)
-  rotulo(1032,335,'CUSTODIA',21,'#d6bcff')
-  const oso=scene.add.image(238,276,'osoHB').setOrigin(.5,1).setScale(.47)
-  scene.tweens.add({targets:oso,angle:3,duration:1450,yoyo:true,repeat:-1,ease:'Sine.easeInOut'})
-  const piloto=scene.add.rectangle(240,224,9,9,cerrado || p.testigo?0x50ffcb:0xff4a55)
-  scene.tweens.add({targets:piloto,alpha:.12,duration:480,yoyo:true,repeat:-1})
-  if (cerrado || !p.testigo) scene.time.delayedCall(430,()=>campana(cerrado))
-  if (cerrado) {
-    for(let j=0;j<20;j++){
-      const x=320+(j*173)%640
-      const papel=scene.add.rectangle(x,-10,6,12,[0xffd851,0x4effdb,0xde95ff][j%3])
-      scene.tweens.add({targets:papel,x:x+Math.sin(j)*94,y:400,angle:270+j*21,alpha:0,
-        delay:j*51,duration:1480,ease:'Quad.easeIn',onComplete:()=>papel.destroy()})
-    }
+  scene.add.image(640,360,'custodia')
+  if(!scene.textures.exists('circuitos')) {
+    const superficie=scene.textures.createCanvas('circuitos',640,360)!
+    circuitos(superficie.getContext())
+    superficie.refresh()
   }
+  scene.add.image(640,360,'circuitos').setScale(2)
+  maquinaria(scene,cerrado)
+  const rotulo=(x:number,y:number,s:string,t:number,color='#64fff2')=>
+    scene.add.text(x,y,s,{fontFamily:'"Jersey 10", monospace',fontSize:t+'px',color,
+      stroke:'#130a2c',strokeThickness:3}).setOrigin(.5)
+  rotulo(640,111,'CUSTODIA   /   V3',32)
+  rotulo(640,151,cerrado?'T09 EN PAUSA':'2 ENVÍOS ACTIVOS',39,cerrado?'#68ffb4':'#ffce54')
+  const estado=rotulo(640,191,cerrado?'T04   ·   EN CURSO':p.testigo?'HB   ·   PLACA LEÍDA':'HB   ·   ALERTA',27,
+    cerrado || p.testigo?'#64fff2':'#ff8894')
+  rotulo(230,313,'HONEY BEAR',30,'#ffcf67')
+  rotulo(230,335,'HB   /   01',20)
+  rotulo(1032,316,'MARA',34)
+  const mara=crearMara(scene)
+  dividir(scene,'osoHB',2,2)
+  const oso=scene.add.image(230,277,'osoHB',cerrado?3:0).setOrigin(.5,.94).setDisplaySize(162,162)
   instalarSenales(scene,p)
+  if(cerrado) {
+    mara.play('mara-celebra')
+    scene.tweens.add({targets:oso,y:266,duration:265,yoyo:true,repeat:1})
+    return mara
+  }
+  const alarma=!p.hablo && !p.testigo
+  if(alarma)scene.time.delayedCall(820,()=>{
+    if(p.testigo || p.hablo) return
+    campana(false)
+    oso.setFrame(2)
+    if(mara.anims.currentAnim?.key==='mara-espera')mara.play('mara-alarma').chain('mara-espera')
+  })
+  scene.time.addEvent({delay:2850,loop:true,callback:()=>{
+    if(!p.testigo && alarma)oso.setFrame(2)
+    scene.time.delayedCall(390,()=>oso.setFrame(1))
+    scene.time.delayedCall(560,()=>oso.setFrame(0))
+  }})
   const leerPlaca=()=>{
     estado.setText('HB   ·   PLACA LEÍDA').setColor('#64fff2')
-    piloto.setFillStyle(0x50ffcb)
+    oso.setFrame(3)
     scene.tweens.add({targets:oso,y:254,duration:180,ease:'Quad.easeOut',yoyo:true})
+    scene.time.delayedCall(1000,()=>oso.setFrame(0))
   }
-  if(!cerrado && !p.testigo) {
+  if(!p.testigo) {
     scene.events.once('placa',leerPlaca)
     scene.events.once('shutdown',()=>scene.events.off('placa',leerPlaca))
   }
-  return crearMara(scene)
+  return mara
 }

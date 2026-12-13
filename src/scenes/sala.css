@@ -38,3 +38,7 @@
 #destino.archivo{left:1014px;top:111px}
 #destino.archivo.objetivo{left:622px;top:199px}
 #destino.archivo.osito{left:220px;top:88px}
+
+.interferencia .equipo{visibility:hidden}
+.huella,.intruso{color:#ff98df}
+.huella{font-size:23px;margin:6px 0}

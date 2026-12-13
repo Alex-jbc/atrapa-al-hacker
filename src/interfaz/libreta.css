@@ -39,5 +39,6 @@
 .segundo .columnas label{font-size:24px}
 .segundo footer{margin-top:6px}
 
-.libreta.custodia #respuesta.rechazo:before{display:none}
+.libreta.custodia #respuesta.rechazo:before{background:url('/assets/caso-03/mara.webp') 0 -72px/216px 144px;width:72px;height:72px;animation:none}
+.compacta .libreta.custodia #respuesta.rechazo:before{display:block;width:48px;height:48px;background-size:144px 96px;background-position:0 -48px}
 .custodia .comparacion select{min-width:100px;font-size:22px}

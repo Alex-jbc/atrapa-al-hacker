@@ -1,6 +1,8 @@
 import Phaser from 'phaser'
 import { mando } from '../interfaz/mando'
 import { archivo, montarCustodia } from '../casos/custodia/custodia'
+import { dividir, interferencia, rastro } from '../motor/intrusion'
+import { captura, cierre } from '../casos/custodia/captura'
 import { ambiente } from '../motor/ambiente'
 import { abrirPortatil } from '../motor/portatil'
 import { celebrar, reflejos } from '../casos/marcador/efectosSala'
@@ -19,7 +21,7 @@ import { cargar, listo, prepararCaso } from '../motor/carga'
 const feria = { sala:'backgrounds/case-01.webp', lina:'characters/lina-dialogo.webp', medalla:'characters/lina-medalla.webp' }
 const compartidas = {
   auditor:'characters/player/walk.webp', reposo:'characters/player/idle-front.webp',
-  apertura:'characters/player/laptop-open.webp'
+  apertura:'characters/player/laptop-open.webp', null:'caso-03/null.webp'
 }
 
 export class Sala extends Phaser.Scene {
@@ -39,7 +41,9 @@ export class Sala extends Phaser.Scene {
 
   private get segundo() { return this.partida.casoId===1 }
   private get tercero() { return this.partida.casoId===2 }
-  private get imagenes() { return {...compartidas,...(this.tercero ? archivo : this.segundo ? inscripciones : feria)} }
+  private get imagenes() { return {...compartidas,...(this.tercero && this.partida.desenlace ? {
+    fiesta:'caso-03/fiesta.webp', red:'caso-02/digital.webp', puerta:'puertas.webp'
+  } : {}),...(this.tercero ? archivo : this.segundo ? inscripciones : feria)} }
   init(p:Partida) { this.partida = p }
   preload() {
     prepararCaso(this,this.partida.casoId)
@@ -54,6 +58,7 @@ export class Sala extends Phaser.Scene {
     this.modo = this.aviso = ''
     if (!this.tercero) this.add.image(640, 360, this.segundo ? 'fila' : 'sala').setDisplaySize(1280, 720)
     prepararPersonaje(this)
+    dividir(this,'null',3,2)
     if (p.digital && !p.desenlace) {
       this.modo = 'carga'
       this.scene.start('Digital',p)
@@ -85,6 +90,7 @@ export class Sala extends Phaser.Scene {
       <div class="controles marco"><kbd>W A S D</kbd> Mover　<kbd>Esc</kbd> Pausa</div>`, e => {
       if (e.repeat) return
       const k = e.key.toLowerCase()
+      if (this.modo==='fin' && k==='escape') el('omitir')?.click()
       if (this.modo === 'dialogo' && k==='e') el('seguir').click()
       else if (this.modo==='dialogo' && k==='escape') this.cerrar()
       else if (this.modo === 'pausa' && k === 'escape') this.cerrar()
@@ -102,13 +108,15 @@ export class Sala extends Phaser.Scene {
     ui.querySelectorAll('.equipo,#destino,#testigo').forEach(elemento=>capa.append(elemento))
     ui.prepend(capa)
     this.eje=mando(this)
+    interferencia(this,p)
     el('pausar').onclick=()=>this.accion('escape')
     el('pruebas').onclick = () => this.accion('f')
     el('accion').onclick = () => this.accion(this.cercaMostrador() || this.cercaTestigo() || this.cercaOso() ? 'e' : 't')
     if (p.desenlace && p.casoId>0) {
       this.modo = 'fin'
       ui.querySelectorAll('#destino,#accion,.controles,#pruebas,#mando,#pausar').forEach(e=>e.remove())
-      this.time.delayedCall(1850,()=>this.final())
+      if(this.tercero) captura(this,()=>cierre(this,p))
+      else this.time.delayedCall(1850,()=>this.final())
     }
     else if (p.desenlace) this.final()
     else this.guia()
@@ -255,9 +263,7 @@ export class Sala extends Phaser.Scene {
       if (p.casoId===1) {
         resumen.insertAdjacentHTML('beforeend','<div class="puente">Idempotencia · Si se repite la misma operación, el servidor debe devolver el turno original.</div>')
       }
-      if (this.tercero) {
-        resumen.insertAdjacentHTML('beforeend','<div class="puente">Feria completada · El acta, la fila y el padrón están en orden.</div>')
-      }
+      resumen.insertAdjacentHTML('beforeend','<div class="huella">'+rastro[p.casoId]+'</div>')
       if (disponible(p.casoId+1)) {
         if (!this.segundo) impresora()
         const llamada = this.segundo ? 'Mara · «Leo, recibí la lista del turno 81. ¿Por qué suena el osito?»' :

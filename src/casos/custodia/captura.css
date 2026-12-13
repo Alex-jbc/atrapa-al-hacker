@@ -1,0 +1,32 @@
+#secuencia{position:absolute;inset:0}
+#ui:has(.victoria) .caso,#ui:has(#secuencia:not([data-fase="0"])) .caso{visibility:hidden}
+#omitir{position:absolute;right:20px;top:16px;font-size:25px}
+#relato{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);margin:0;
+  width:max-content;max-width:90%;padding:12px 28px;background:#100828f5;
+  border-block:3px solid var(--menta);text-align:center;color:var(--crema);font-size:34px}
+#secuencia[data-fase="1"] #relato{border-color:#ff61bd}
+.victoria{background:radial-gradient(ellipse,#4e258b99,#090420e3)}
+.victoria .panel{width:1030px;padding:20px 42px}
+.victoria h2{font-size:66px;text-transform:uppercase;color:var(--menta);text-shadow:0 4px #6742a0;margin:0}
+.victoria .grupo{display:flex;align-items:center;gap:16px;margin:12px auto 17px}
+.grupo img{width:49%;height:auto;image-rendering:pixelated}
+.grupo strong{color:var(--oro);font-size:39px}
+.grupo p{margin:12px 0;line-height:1.06;font-size:27px}
+.firma-final{color:#fe98d9;font-size:25px}
+.insignias{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.insignias span{clip-path:var(--pixel);background:linear-gradient(135deg,#6b387c,#371c57);
+  border-block:2px solid #f2aa58;color:#ffe194;padding:6px 18px;font-size:24px}
+.insignias span:nth-child(2){background:#103c59;border-color:#69dfff;color:#a2ecff}
+.insignias span:last-child{background:#193f49;border-color:#43e6ca;color:var(--menta)}
+.victoria .metricas{margin:7px 0}
+.victoria .balance{font-size:22px;color:#d7bfef}
+.compacta .victoria .grupo{flex-direction:column;margin-block:7px;gap:3px}
+.compacta .victoria .grupo img{width:min(100%,360px)}
+.compacta .victoria .insignias{gap:4px}
+.compacta .victoria .insignias span{font-size:18px;padding:5px 10px}
+.compacta .victoria .grupo strong{font-size:27px}
+.compacta .victoria .balance,.compacta .firma-final{font-size:19px}
+.compacta #omitir{right:4px;top:6px;font-size:20px}
+.compacta #relato{font-size:clamp(20px,3.5vw,28px);bottom:5%;padding:7px 18px}
+.compacta .victoria .metricas span{padding:6px}
+.compacta .huella{font-size:20px}

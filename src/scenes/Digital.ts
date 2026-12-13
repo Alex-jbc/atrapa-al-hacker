@@ -1,6 +1,8 @@
 import Phaser from 'phaser'
 import { mando } from '../interfaz/mando'
 import { compacta } from '../interfaz/pantalla'
+import { prepararPuertas } from '../motor/puertas'
+import { visita } from '../motor/intrusion'
 import { cielo } from '../motor/cielo'
 import { retorno } from '../motor/retorno'
 import { completar, Historial } from '../juego/edicion'
@@ -56,17 +58,11 @@ export class Digital extends Phaser.Scene {
     this.avatar = this.add.sprite(this.usaRed && p.directorio ? 316 : 525,450,'auditor',13)
     this.postura = new Postura(this.avatar,.56,this.fila)
     this.teclas = this.input.keyboard!.addKeys('W,A,S,D',false) as typeof this.teclas
-    const textura = this.textures.get('puerta')
-    if (!textura.has('abierta')) {
-      // Coordenadas del marco dorado. El rótulo es independiente de la animación.
-      for (const [i,nombre] of ['cerrada','desbloqueada','entreabierta','abierta'].entries()) {
-        textura.add(nombre,0,i%2 ? 652 : 39,i<2 ? 18 : 629,560,530)
-      }
-      const archivos = this.textures.get('archivos')
+    prepararPuertas(this)
+    const archivos = this.textures.get('archivos')
+    if (!archivos.has('txt')) {
       archivos.add('txt',0,109,28,704,837)
       archivos.add('log',0,959,28,704,837)
-      this.anims.create({key:'abrir-puerta',frameRate:7,
-        frames:['cerrada','desbloqueada','entreabierta','abierta'].map(frame=>({key:'puerta',frame}))})
     }
     pantalla(this, `<h2 class="terminal">&gt;_ TERMINAL</h2>
       <div class="marcas"><div id="duda" hidden aria-hidden="true">?</div></div>
@@ -116,6 +112,10 @@ export class Digital extends Phaser.Scene {
     this.dibujar()
     this.escribir(p.stats.comandos ? 'Sesión recuperada · help para ver comandos.' :
       `Escribe ls y pulsa ${compacta() ? '↵' : 'Enter'} para descubrir las puertas. Usa help para ver ejemplos.`)
+    if(p.casoId===2 && !p.stats.comandos) {
+      this.escribir('NULL · «Puedes detener un envío… ¿pero sabes cuál?»','intruso')
+      visita(this,true)
+    }
     if (!compacta()) this.entrada.focus()
     this.cameras.main.fadeIn(220)
     this.events.once('shutdown',() => {
@@ -210,6 +210,10 @@ export class Digital extends Phaser.Scene {
       if (r.archivo) {
         this.escribir('✓ En la libreta · ' + r.archivo, 'guardado')
         this.guardar(r.archivo)
+        if(p.casoId===1 && r.archivo==='servidor/entradas.log'){
+          visita(this,false)
+          this.escribir('NØ · «Vas aprendiendo, auditor».','intruso')
+        }
       }
     }
   }

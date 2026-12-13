@@ -4,7 +4,7 @@ import { actividad, banderines } from './campus'
 // Texturas pequeñas y compartidas por las dos salas. Los extremos de cada hoja
 // oscilan más que el tallo, que queda sujeto a la maceta del fondo.
 const pasos = 24
-function follaje(scene:Phaser.Scene) {
+export function follaje(scene:Phaser.Scene) {
   if (scene.textures.exists('brisa')) return
   const textura = scene.textures.createCanvas('brisa',48*pasos,46)!
   const ctx = textura.getContext()

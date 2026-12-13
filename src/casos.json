@@ -12,7 +12,7 @@
         "operador.txt": "Guardé las dos tarjetas con el mismo diseño. El marcador de la vista previa y el de la sala se veían idénticos."
       },
       "marcador": {
-        ".publicacion.log": "17:50 Vista previa S07.\n18:03 Destino F08 · Tarjeta enviada S07 · Pantalla AZUL 3–1 VERDE."
+        ".publicacion.log": "17:50 Vista previa S07.\n18:03 Destino F08 · Tarjeta enviada S07 · Pantalla AZUL 3–1 VERDE.\n18:04 Sesión externa NØ · consultó el enlace a Inscripciones."
       }
     },
     "choices": [
@@ -28,7 +28,7 @@
     "id": "caso-02",
     "title": "Una fila interminable",
     "voice": "Leo · Inscripciones",
-    "line": "Atendí a una sola estudiante. La impresora le dio los turnos 81, 82 y 83. Si llamo al 82, ¿a quién estoy llamando?",
+    "line": "«Una estudiante, tres turnos. 81, 82 y 83. Cuando se atascó, vi un símbolo extraño en la pantalla de K2».",
     "goal": "Reconstruye R17. Compara la hora de cada envío con los turnos que se crearon.",
     "requiredEvidenceCount": 3,
     "rooms": {
@@ -41,7 +41,7 @@
         "impresora.log": "18:12 papel OK · impresión 81\n18:13 papel OK · impresión 82\n18:14 papel OK · impresión 83"
       },
       "servidor": {
-        "entradas.log": "18:11 R16 OP-45 creado 80\n18:12 R17 OP-46 creado 81\n18:13 R18 OP-47 pendiente\n18:13 R17 OP-46 creado 82\n18:14 R17 OP-46 creado 83\n18:15 R18 OP-47 creado 84"
+        "entradas.log": "18:11 R16 OP-45 creado 80\n18:12 R17 OP-46 creado 81\n18:13 R18 OP-47 pendiente\n18:13 R17 OP-46 creado 82\n18:14 R17 OP-46 creado 83\n18:15 R18 OP-47 creado 84\n18:16 Sesión NØ · consulta del destino de la lista · V3"
       }
     },
     "choices": [
@@ -55,20 +55,20 @@
   {
     "title": "El osito de miel",
     "voice": "Mara · Custodia de archivos",
-    "line": "«Leo acaba de corregir la lista. Iba a guardarla cuando sonó Honey Bear. Ahora veo dos envíos en la bóveda».",
+    "line": "«¡Espera! Sonó Honey Bear y apareció una sesión que no reconozco. Iba a guardar la lista de Leo. Ahora hay dos envíos en la bóveda».",
     "mission": "«Lee la placa del osito y abre el portátil junto a V3. Si detengo el envío equivocado, la feria se queda sin programa».",
     "goal": "Reconstruye la alerta de Honey Bear. ¿Qué envío debes pausar para proteger el padrón?",
     "rooms": {
       "recepcion": {
-        "inventario.txt": "HB · Sensor de prácticas con datos ficticios.\nV3 · Bóveda de la feria. Único destino autorizado para V3: ARCHIVO.",
-        "entrega.txt": "18:20 · Leo entregó el padrón corregido. El turno 81 aparece una sola vez."
+        "inventario.txt": "HB · Sensor de prácticas con datos ficticios.\nV3 · Bóveda de la feria. Único destino autorizado para V3: ARCHIVO.\nIdentidades digitales · sesión NØ · alias NULL.",
+        "entrega.txt": "18:20 · Leo entregó el padrón corregido. El turno 81 aparece una sola vez.\nLeo · «Vi la firma NØ en el kiosco. Lina también la vio en el marcador»."
       },
       "sensor": {
         "alerta.log": "18:19 HB · Prueba de sonido.\n18:21 HB · Ensayo programado · Colección DEMO · Salida simulada.\n18:23 HB · Fin del ensayo.",
         "manual.txt": "La campana suena al iniciar cada ensayo. Los registros de V3 se guardan por separado."
       },
       "boveda": {
-        "envios.log": "18:20 T02 · V3 → ARCHIVO · acta F08 · FINALIZADO\n18:21 T04 · V3 → ARCHIVO · programa público · EN CURSO\n18:22 T09 · V3 → INVITADO · padrón privado · EN CURSO"
+        "envios.log": "18:20 T02 · V3 → ARCHIVO · acta F08 · FINALIZADO\n18:21 T04 · V3 → ARCHIVO · programa público · EN CURSO\n18:22 T09 · V3 → INVITADO · padrón privado · EN CURSO · sesión NØ"
       }
     },
     "choices": [

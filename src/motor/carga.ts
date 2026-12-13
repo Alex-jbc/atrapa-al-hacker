@@ -9,7 +9,7 @@ type Imagenes = Record<string,string>
 const exclusivos = [
   {imagenes:['sala','lina','medalla','digital'],animaciones:['lina-habla','lina-espera','lina-celebra']},
   {imagenes:['fila','leo','estudiantes','kiosco','reacciones'],animaciones:['leo-habla','leo-espera','leo-susto','leo-celebra']},
-  {imagenes:['portadaHB','custodia','osoHB','abeja','mara'],animaciones:['mara-espera','mara-habla','mara-celebra']}
+  {imagenes:['custodia','circuitos','osoHB','abeja','mara','fiesta','turbina'],animaciones:['mara-espera','mara-habla','mara-celebra','mara-alarma']}
 ]
 export function prepararCaso(scene:Phaser.Scene,id:number) {
   const soltar = (nombre:string)=>{
