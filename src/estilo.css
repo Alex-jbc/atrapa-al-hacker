@@ -15,7 +15,7 @@ button:disabled{cursor:default}
 .plano:before{background:#120a2a99}
 .plano:is(:hover,:focus){text-shadow:none}
 kbd{font:inherit;background:var(--crema);color:var(--noche);border-radius:5px;padding:0 8px;margin-right:6px}
-.fondo{background:center/cover url('/assets/backgrounds/menu.png')}
+.fondo{background:center/cover url('/assets/backgrounds/menu.webp')}
 h1,.titulo{margin:0;position:absolute;transform:rotate(-2deg) skewX(-10deg);text-shadow:0 9px #580d74,0 14px #130222;filter:drop-shadow(0 0 9px #150425);font-weight:400;-webkit-text-stroke:4px;letter-spacing:1px}
 h1{left:75px;top:108px;font-size:122px;line-height:.75}
 h1 span{display:block;color:var(--menta);font-size:164px}
@@ -56,10 +56,10 @@ input[type=range]{display:block;margin:28px auto;width:76%;accent-color:var(--me
 .tarjeta:enabled:is(:focus,:hover){color:var(--crema);background:#ffd04b} kbd{text-shadow:none}
 /* Cuatro recortes del atlas de botones. El fondo y la etiqueta son independientes. */
 button.boton-kit,.segundo #enviar{background:transparent;clip-path:none;color:var(--crema);padding:14px 38px;min-width:245px;font-size:27px}
-button.boton-kit:before,.segundo #enviar:before{inset:0;clip-path:none;background:url('/assets/caso-02/botones.png') center 5.18%/112% 435.42% no-repeat;image-rendering:pixelated}
+button.boton-kit:before,.segundo #enviar:before{inset:0;clip-path:none;background:url('/assets/caso-02/botones.webp') center 5.18%/112% 435.42% no-repeat;image-rendering:pixelated}
 button.boton-kit:enabled:is(:hover,:focus),.segundo #enviar:enabled:is(:hover,:focus){color:var(--noche);background:none}
-button.boton-kit:enabled:is(:hover,:focus):before,.segundo #enviar:enabled:is(:hover,:focus):before{background:url('/assets/caso-02/botones.png') center 35.2%/112% 435.42% no-repeat}
-.segundo #enviar:enabled:before{background:url('/assets/caso-02/botones.png') center 5.18%/112% 435.42% no-repeat}
+button.boton-kit:enabled:is(:hover,:focus):before,.segundo #enviar:enabled:is(:hover,:focus):before{background:url('/assets/caso-02/botones.webp') center 35.2%/112% 435.42% no-repeat}
+.segundo #enviar:enabled:before{background:url('/assets/caso-02/botones.webp') center 5.18%/112% 435.42% no-repeat}
 .segundo #enviar:enabled{background:transparent;color:var(--crema)}
 button.boton-kit:enabled:active:focus:before,.segundo #enviar:enabled:active:focus:before{background-position:center 65.22%}
 button.boton-kit:disabled:before,.segundo #enviar:disabled:before{background-position:center 95.24%}

@@ -1,5 +1,5 @@
 {
-  "leo.png": [
+  "leo.webp": [
     {
       "name": "preocupado",
       "x": 0,
@@ -37,7 +37,7 @@
       "anchorY": 583
     }
   ],
-  "estudiantes.png": [
+  "estudiantes.webp": [
     {
       "name": "movil",
       "x": 0,
@@ -75,7 +75,7 @@
       "anchorY": 568
     }
   ],
-  "kiosco.png": [
+  "kiosco.webp": [
     {
       "name": "espera",
       "x": 0,
@@ -113,7 +113,7 @@
       "anchorY": 528
     }
   ],
-  "botones.png": [
+  "botones.webp": [
     {
       "name": "normal",
       "x": 0,
@@ -151,7 +151,7 @@
       "anchorY": 144
     }
   ],
-  "reacciones.png": [
+  "reacciones.webp": [
     {
       "name": "susto0",
       "x": 0,

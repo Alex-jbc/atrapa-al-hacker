@@ -25,9 +25,9 @@
 .columnas>div{min-height:0;scroll-padding-top:55px;overflow-y:auto;padding-right:9px;scrollbar-color:#a372df #1e1042}
 .columnas h3{position:sticky;top:0;background:#211040;z-index:1;padding:4px 0}
 #respuesta.rechazo{display:flex;align-items:center;gap:12px}
-#respuesta.rechazo:before{content:'';flex:none;width:76px;height:66px;background:url('/assets/characters/lina-dialogo.png') -16px 0/205px 137px;image-rendering:pixelated;animation:asombro .65s steps(1)}
+#respuesta.rechazo:before{content:'';flex:none;width:76px;height:66px;background:url('/assets/characters/lina-dialogo.webp') -16px 0/205px 137px;image-rendering:pixelated;animation:asombro .65s steps(1)}
 @keyframes asombro{0%,50%{background-position:-115px 0}28%{background-position:-115px -68px}72%{background-position:-16px 0}}
-.libreta.segundo #respuesta.rechazo:before{background:url('/assets/caso-02/leo.png') 0 0/132px 132px;width:66px;animation-name:leoHabla}
+.libreta.segundo #respuesta.rechazo:before{background:url('/assets/caso-02/leo.webp') 0 0/132px 132px;width:66px;animation-name:leoHabla}
 @keyframes leoHabla{0%,55%{background-position:-66px 0}25%{background-position:0 -66px}75%{background-position:0 0}}
 .libreta.segundo .panel{width:1170px;padding-block:18px}
 .segundo .columnas{height:365px;padding-block:9px}

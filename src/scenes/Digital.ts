@@ -11,7 +11,7 @@ import { Postura } from '../systems/personaje'
 import './digital.css'
 import { cargar, listo } from '../systems/carga'
 
-const imagenes = { puerta:'puertas.png', archivos:'archivos.png' }
+const imagenes = { puerta:'puertas.webp', archivos:'archivos.webp' }
 
 export class Digital extends Phaser.Scene {
   private p!: Partida
@@ -31,7 +31,7 @@ export class Digital extends Phaser.Scene {
 
   private get usaRed() { return this.p.casoId>0 }
   private get recursos() {
-    return {...imagenes,...(this.usaRed ? {red:'caso-02/digital.png'} : {digital:'backgrounds/digital.png'})}
+    return {...imagenes,...(this.usaRed ? {red:'caso-02/digital.webp'} : {digital:'backgrounds/digital.webp'})}
   }
   init(p:Partida) { this.p = p }
   preload() { cargar(this,this.recursos) }

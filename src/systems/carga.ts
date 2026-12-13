@@ -4,6 +4,25 @@ import { el, pantalla, ui } from './ui'
 
 type Imagenes = Record<string,string>
 
+// El menú y cada caso usan una sola instancia de Phaser. Al comenzar otro
+// expediente soltamos sus hojas exclusivas y los clips que apuntan a ellas.
+const exclusivos = [
+  {imagenes:['sala','lina','medalla','digital'],animaciones:['lina-habla','lina-espera','lina-celebra']},
+  {imagenes:['fila','leo','estudiantes','kiosco','reacciones'],animaciones:['leo-habla','leo-espera','leo-susto','leo-celebra']},
+  {imagenes:['portadaHB'],animaciones:[]}
+]
+export function prepararCaso(scene:Phaser.Scene,id:number) {
+  const soltar = (nombre:string)=>{
+    if (scene.textures.exists(nombre)) scene.textures.remove(nombre)
+  }
+  exclusivos.forEach((recursos,i)=>{
+    if (i===id) return
+    for(const clave of recursos.animaciones) if(scene.anims.exists(clave)) scene.anims.remove(clave)
+    recursos.imagenes.forEach(soltar)
+  })
+  if (id===0) soltar('red')
+}
+
 export function cargar(escena: Phaser.Scene, imagenes: Imagenes) {
   for (const [id,ruta] of Object.entries(imagenes)) {
     if (!escena.textures.exists(id)) escena.load.image(id,'assets/' + ruta)

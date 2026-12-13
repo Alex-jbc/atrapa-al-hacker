@@ -5,15 +5,15 @@ import atlas from '../atlas.json'
 import { impresora } from './musica'
 
 export const inscripciones = {
-  fila:'caso-02/sala.png', leo:'caso-02/leo.png', estudiantes:'caso-02/estudiantes.png',
-  kiosco:'caso-02/kiosco.png', reacciones:'caso-02/reacciones.png'
+  fila:'caso-02/sala.webp', leo:'caso-02/leo.webp', estudiantes:'caso-02/estudiantes.webp',
+  kiosco:'caso-02/kiosco.webp', reacciones:'caso-02/reacciones.webp'
 }
 
 function recortar(scene:Phaser.Scene) {
   if (scene.anims.exists('leo-habla')) return
   for (const clave of ['leo','estudiantes','kiosco','reacciones'] as const) {
     const textura = scene.textures.get(clave)
-    for (const f of atlas[`${clave}.png`]) {
+    for (const f of atlas[`${clave}.webp`]) {
       const frame = textura.add(f.name,0,f.x,f.y,f.w,f.h)!
       frame.customPivot = true
       frame.pivotX = f.anchorX/f.w

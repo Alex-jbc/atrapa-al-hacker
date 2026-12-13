@@ -97,7 +97,7 @@ export class Menu extends Phaser.Scene {
       const estado = i>=implementados ? 'Próximamente' : !disponible(i) ? 'Completa el caso 0'+i :
         repeticion ? 'Resuelto · Repetición en curso' : pendiente(i) ? 'En curso' : victorias.has(i) ? 'Resuelto' : 'Disponible'
       return `<button class="tarjeta" ${disponible(i) ? '' : 'disabled'} id="caso${i+1}">
-        <img class="arte" alt="" draggable="false" src="/assets/covers/case-0${i+1}-cover.png">
+        <img class="arte" alt="" draggable="false" src="/assets/covers/case-0${i+1}-cover.webp">
         ${disponible(i) ? '' : `<svg class="candado" viewBox="0 0 22 24" aria-hidden="true" shape-rendering="crispEdges">
           <path fill="#180b32" d="M6 0h10v2h2v2h2v6h2v12h-2v2H2v-2H0V10h2V4h2V2h2z"/>
           <path fill="#fff2ac" d="M6 2h10v2h2v7h-3V5H7v6H4V4h2z"/>

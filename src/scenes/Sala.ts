@@ -11,12 +11,12 @@ import { Partida, disponible } from '../systems/partida'
 import { el, panel, pantalla, ui } from '../systems/ui'
 import { libreta } from '../systems/libreta'
 import './sala.css'
-import { cargar, listo } from '../systems/carga'
+import { cargar, listo, prepararCaso } from '../systems/carga'
 
-const feria = { sala:'backgrounds/case-01.png', lina:'characters/lina-dialogo.png', medalla:'characters/lina-medalla.png' }
+const feria = { sala:'backgrounds/case-01.webp', lina:'characters/lina-dialogo.webp', medalla:'characters/lina-medalla.webp' }
 const compartidas = {
-  auditor:'characters/player/walk.png', reposo:'characters/player/idle-front.png',
-  apertura:'characters/player/laptop-open.png'
+  auditor:'characters/player/walk.webp', reposo:'characters/player/idle-front.webp',
+  apertura:'characters/player/laptop-open.webp'
 }
 
 export class Sala extends Phaser.Scene {
@@ -37,7 +37,10 @@ export class Sala extends Phaser.Scene {
   private get tercero() { return this.partida.casoId===2 }
   private get imagenes() { return {...compartidas,...(this.tercero ? archivo : this.segundo ? inscripciones : feria)} }
   init(p:Partida) { this.partida = p }
-  preload() { cargar(this,this.imagenes) }
+  preload() {
+    prepararCaso(this,this.partida.casoId)
+    cargar(this,this.imagenes)
+  }
 
   create(p: Partida) {
     this.modo = 'carga'

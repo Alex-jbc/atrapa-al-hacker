@@ -3,7 +3,7 @@ import { campana } from './musica'
 import { crearMara } from './mara'
 import type { Partida } from './partida'
 
-export const archivo = {portadaHB:'covers/case-03-cover.png'}
+export const archivo = {portadaHB:'covers/case-03-cover.webp'}
 
 // Elementos estáticos a media resolución. Las luces, rótulos y actores son independientes.
 function fondo(scene:Phaser.Scene) {
