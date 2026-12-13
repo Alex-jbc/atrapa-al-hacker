@@ -36,7 +36,7 @@ class Veredicto(unittest.TestCase):
     def test_inscripciones(self):
         from itertools import permutations
         pruebas = ["oficina/atencion.txt", "kiosco/cola.log", "servidor/entradas.log"]
-        self.informe.update(casoId=1, hipotesis=2)
+        self.informe.update(casoId=1, hipotesis=2, comparacion=["OP-46", "2", "82"])
         for orden in permutations(pruebas):
             with self.subTest(orden=orden):
                 resultado = json.loads(self.respuesta(evidencias=orden)["body"])
@@ -61,8 +61,15 @@ class Veredicto(unittest.TestCase):
             resp = json.loads(self.respuesta(comparacion=datos)["body"])
             self.assertEqual(resp["motivo"], motivo)
             self.assertEqual(resp["correcto"], motivo == "correcto")
-        for datos in [None, ["OP-46"], ["OP-46", 2, "82"], ["", "", ""]]:
+        self.assertEqual(self.respuesta()["statusCode"], 400)
+        for datos in [None, ["OP-46"], ["OP-46", 2, "82"], ["", "", ""], ["OP-46", " ", "82"]]:
             self.assertEqual(self.respuesta(comparacion=datos)["statusCode"], 400)
+
+    def test_formato_http(self):
+        self.assertEqual(self.respuesta(comparacion=["a","b","c"])["statusCode"], 400)
+        evento = {"requestContext": {"http": {"method": "POST"}}}
+        for raw in [None, "{", "[]", " " * 4096 + json.dumps(self.informe), "[" * 2000]:
+            self.assertEqual(lambda_handler({**evento, "body": raw}, None)["statusCode"], 400)
 
     def test_custodia(self):
         from itertools import permutations

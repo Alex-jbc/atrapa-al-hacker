@@ -26,6 +26,9 @@ try {
   }
   // Recargar las tres terminales en un perfil de prueba. La prueba de progreso
   // recorre la ruta normal desde el primer caso, incluidos los desbloqueos.
+  // La sala guarda al cerrarse en el siguiente cuadro de Phaser. Esperar
+  // antes de sustituir la partida evita que ese guardado pise los datos de prueba.
+  await page.waitForSelector('#jugar')
   await page.evaluate(()=>{
     localStorage.removeItem('atrapa.progreso.v1')
     localStorage.setItem('atrapa.progreso',JSON.stringify({victorias:[0,1],partidas:
