@@ -192,6 +192,7 @@ try {
   await page.waitForTimeout(1450)
   await foto('turnos')
   await ver('#resumen')
+  assert.match(await texto('.huella'),/NØ/)
   await foto('resuelto02')
   assert.match(await texto('#desenlace'),/Conservamos el 81/)
   assert.match(await texto('#resumen'),/5\/5/)

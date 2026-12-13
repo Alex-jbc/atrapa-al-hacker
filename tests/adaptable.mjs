@@ -90,6 +90,13 @@ try {
   await tocar('#enviar')
   await page.waitForSelector('#resumen')
   await foto('movil-victoria')
+  await tocar('#rever')
+  await page.waitForSelector('#secuencia[data-fase="2"]')
+  await ajustar(844,390,'#omitir,#relato')
+  await foto('movil-jaula')
+  await tocar('#omitir')
+  await page.waitForSelector('.victoria')
+  await ajustar(390,844,'.victoria .panel')
   await tocar('#salir')
   const escritorio=await browser.newPage()
   try {

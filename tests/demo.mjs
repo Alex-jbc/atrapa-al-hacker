@@ -80,6 +80,7 @@ async function informe() {
   await page.waitForTimeout(1780)
   await ver('#resumen')
   assert.match(await leer('#resumen'),/Intentos\s+2/)
+  assert.match(await leer('.huella'),/NØ/)
   await foto('resuelto')
   await click('#salir')
   await ver('#jugar')
