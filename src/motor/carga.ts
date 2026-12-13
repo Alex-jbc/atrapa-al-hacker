@@ -1,6 +1,6 @@
 import type Phaser from 'phaser'
-import type { Partida } from './partida'
-import { el, pantalla, ui } from './ui'
+import type { Partida } from '../juego/partida'
+import { el, pantalla, ui } from '../interfaz/ui'
 
 type Imagenes = Record<string,string>
 

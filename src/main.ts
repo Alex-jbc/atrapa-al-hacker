@@ -1,7 +1,7 @@
 import Phaser from 'phaser'
 import '@fontsource/jersey-10/latin-400.css'
 import './estilo.css'
-import { iniciarAudio } from './systems/musica'
+import { iniciarAudio } from './motor/musica'
 import { Menu } from './scenes/Menu'
 import { Digital } from './scenes/Digital'
 import { Sala } from './scenes/Sala'

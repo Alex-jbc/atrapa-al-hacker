@@ -1,7 +1,7 @@
 import type Phaser from 'phaser'
-import type { Partida } from './partida'
+import type { Partida } from '../juego/partida'
 import { el, panel, ui } from './ui'
-import { servicio, verificar } from './veredicto'
+import { servicio, verificar } from '../servicios/veredicto'
 import './libreta.css'
 
 const inscripciones = [

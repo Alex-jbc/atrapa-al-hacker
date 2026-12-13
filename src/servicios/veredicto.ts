@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import type { Partida } from './partida'
+import type { Partida } from '../juego/partida'
 
 const remota = import.meta.env.VITE_VEREDICTO_URL?.trim()
 export const servicio = remota ? 'API remota' : import.meta.env.DEV ? 'Ensayo local' : 'API sin configurar'

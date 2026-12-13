@@ -1,9 +1,9 @@
 import Phaser from 'phaser'
-import { abrirGuia } from '../systems/guia'
+import { abrirGuia } from '../interfaz/guia'
 import casos from '../casos.json'
-import { ajustar, musica } from '../systems/musica'
-import { el, panel, pantalla, ui } from '../systems/ui'
-import { Partida, pendiente, disponible, implementados, victorias } from '../systems/partida'
+import { ajustar, musica } from '../motor/musica'
+import { el, panel, pantalla, ui } from '../interfaz/ui'
+import { Partida, pendiente, disponible, implementados, victorias } from '../juego/partida'
 
 export class Menu extends Phaser.Scene {
   constructor() { super('Menu') }

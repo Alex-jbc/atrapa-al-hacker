@@ -1,7 +1,7 @@
 import type Phaser from 'phaser'
-import { campana } from './musica'
+import { campana } from '../../motor/musica'
 import { crearMara } from './mara'
-import type { Partida } from './partida'
+import type { Partida } from '../../juego/partida'
 
 export const archivo = {portadaHB:'covers/case-03-cover.webp'}
 

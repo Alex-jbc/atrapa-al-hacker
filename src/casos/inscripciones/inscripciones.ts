@@ -1,8 +1,8 @@
 import type Phaser from 'phaser'
-import type { Partida } from './partida'
-import { lugares } from './suelo'
-import atlas from '../atlas.json'
-import { impresora } from './musica'
+import type { Partida } from '../../juego/partida'
+import { lugares } from '../../juego/suelo'
+import atlas from './atlas.json'
+import { impresora } from '../../motor/musica'
 
 export const inscripciones = {
   fila:'caso-02/sala.webp', leo:'caso-02/leo.webp', estudiantes:'caso-02/estudiantes.webp',
