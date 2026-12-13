@@ -16,7 +16,8 @@ try {
       .map(r=>new URL(r.name).pathname).filter(r=>/\.(png|webp)$/.test(r)))
     await page.waitForLoadState('load')
     const inicio=await recursos()
-    assert.deepEqual(inicio,['/assets/backgrounds/menu.webp'])
+    assert.deepEqual(inicio.filter(x=>x!=='/assets/caso-03/null.webp').sort(),
+      ['/assets/menu/auditor.webp','/assets/menu/auditorio.webp'])
     const problemas=[]
     page.on('response',r=>{if(!r.ok() && r.status()!==304) problemas.push(r.url())})
     await page.evaluate(()=>localStorage.setItem('atrapa.progreso',JSON.stringify({
@@ -58,7 +59,7 @@ try {
     assert(imagenes.length>10 && imagenes.every(r=>r.endsWith('.webp')))
     assert.deepEqual(errores,[])
     assert.deepEqual(problemas,[])
-    console.log('Build estático OK. Solo se carga el fondo en el menú. Cambio 03 → 01 → 02 → 03 y gesto táctil verificados.')
+    console.log('Build estático OK. El menú carga su arte y difiere la señal de NULL. Cambio 03 → 01 → 02 → 03 y gesto táctil verificados.')
   } catch(e) {
     await foto('fallo-distribucion')
     throw e
