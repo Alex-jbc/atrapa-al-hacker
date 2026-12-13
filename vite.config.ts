@@ -5,6 +5,10 @@ import { fileURLToPath } from 'node:url'
 const adaptador = fileURLToPath(new URL('./dev/veredicto.py', import.meta.url))
 
 export default defineConfig({
+  // El navegador puede reutilizar el motor cuando solo cambia el juego.
+  build: {
+    rollupOptions: { output: { manualChunks: { phaser: ['phaser'] } } }
+  },
   server: {
     fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/aws/**', '**/revision/**', '**/*.zip', '**/tmp/**', '**/dev/**', '**/docs/*.md', '**/*.docx'] }
   },
