@@ -1,0 +1,35 @@
+[
+  {
+    "answer": 1,
+    "proof": [
+      "arbitraje/acta.txt",
+      "marcador/.publicacion.log"
+    ],
+    "end": "¡Era la tarjeta S07! La final es F08. Verde gana 3 a 1. Ahora sí, vamos al podio."
+  },
+  {
+    "answer": 2,
+    "proof": [
+      "oficina/atencion.txt",
+      "kiosco/cola.log",
+      "servidor/entradas.log"
+    ],
+    "end": "R17 era una sola solicitud. El kiosco volvió a enviarla y el servidor creó un turno por cada intento. Conservamos el 81. ¡Que pase la siguiente persona!",
+    "comparacion": [
+      "OP-46",
+      "2",
+      "82"
+    ]
+  },
+  {
+    "answer": 2,
+    "proof": [
+      "recepcion/inventario.txt",
+      "sensor/alerta.log",
+      "boveda/envios.log"
+    ],
+    "comparacion": ["18:21", "ARCHIVO", "18:22"],
+    "campos": ["ensayo", "destino", "envio"],
+    "end": "Mara · «T09 en pausa. El padrón se queda en la bóveda y el programa sigue su camino. ¡Que suene la música de la feria!»"
+  }
+]

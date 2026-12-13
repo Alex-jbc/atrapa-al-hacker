@@ -1,0 +1,40 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Veredicto de Atrapa al hacker
+Parameters:
+  OrigenJuego:
+    Type: String
+    Description: Origen HTTPS de Amplify sin barra final
+    AllowedPattern: 'https://[A-Za-z0-9.-]+'
+Resources:
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref OrigenJuego
+        AllowMethods: [POST]
+        AllowHeaders: [content-type]
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 10
+        ThrottlingRateLimit: 5
+  Veredicto:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: python3.13
+      Handler: lambda_function.lambda_handler
+      CodeUri: veredicto/
+      MemorySize: 128
+      Timeout: 5
+      Events:
+        Informe:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /veredicto
+            Method: POST
+            PayloadFormatVersion: '2.0'
+Outputs:
+  VeredictoUrl:
+    Value: !Sub 'https://${Api}.execute-api.${AWS::Region}.${AWS::URLSuffix}/veredicto'

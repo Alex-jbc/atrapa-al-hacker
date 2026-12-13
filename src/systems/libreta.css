@@ -1,0 +1,43 @@
+.libreta .panel{width:1100px;text-align:left;padding:25px 33px;font-size:28px}
+.libreta header,.libreta footer{display:flex;align-items:center;gap:20px;justify-content:space-between}
+.libreta header span{margin-left:auto;color:#d4b8ff}
+.libreta h2{font-size:51px;margin:0}
+.libreta h3{font-size:32px;color:var(--oro);margin-bottom:8px}
+.columnas{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;border-block:2px solid #5f428a;padding:16px 0;grid-template-rows:minmax(0,1fr);height:395px;overflow:clip}
+.libreta label{display:flex;align-items:center;gap:12px;background:#33205a;line-height:1.06;border:2px solid #714997;margin:7px 0;padding:9px 13px;cursor:pointer;font-size:25px;white-space:pre-line}
+.libreta label:has(:checked){background:#173245;border-color:var(--menta)}
+.libreta label:has(:focus-visible){outline:3px solid var(--oro)}
+.libreta label:has(:disabled:not(:checked)){opacity:.65;cursor:default}
+.libreta input{accent-color:var(--menta);width:20px;height:20px;flex:none}
+.libreta strong{color:var(--menta);display:block;font: bold 18px/1.3 Consolas,monospace;margin-bottom:3px}
+.libreta details{margin-top:17px;line-height:1.1;font-size:25px}
+.libreta summary{color:var(--menta);cursor:pointer}
+.libreta footer{margin-top:18px;color:#ffdb7e}
+#enviar{flex-shrink:0}
+#enviar:disabled{opacity:.54}
+#enviar:enabled{background:var(--oro);color:#190932}
+#enviar:enabled:before{background:var(--oro)}
+#enviar:enabled:is(:focus,:hover){background:white}
+.libreta footer{min-height:65px;margin-top:10px;font-size:25px}
+.libreta .panel>p{margin:9px 0 14px}
+#respuesta{line-height:1.03}
+#respuesta.rechazo{color:#ffcbac}
+.columnas>div{min-height:0;scroll-padding-top:55px;overflow-y:auto;padding-right:9px;scrollbar-color:#a372df #1e1042}
+.columnas h3{position:sticky;top:0;background:#211040;z-index:1;padding:4px 0}
+#respuesta.rechazo{display:flex;align-items:center;gap:12px}
+#respuesta.rechazo:before{content:'';flex:none;width:76px;height:66px;background:url('/assets/characters/lina-dialogo.png') -16px 0/205px 137px;image-rendering:pixelated;animation:asombro .65s steps(1)}
+@keyframes asombro{0%,50%{background-position:-115px 0}28%{background-position:-115px -68px}72%{background-position:-16px 0}}
+.libreta.segundo #respuesta.rechazo:before{background:url('/assets/caso-02/leo.png') 0 0/132px 132px;width:66px;animation-name:leoHabla}
+@keyframes leoHabla{0%,55%{background-position:-66px 0}25%{background-position:0 -66px}75%{background-position:0 0}}
+.libreta.segundo .panel{width:1170px;padding-block:18px}
+.segundo .columnas{height:365px;padding-block:9px}
+.segundo .panel>p{margin:7px 0 11px;font-size:26px}
+.comparacion{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}
+.comparacion label{flex:auto;justify-content:space-between;white-space:nowrap;margin:0;font-size:24px;color:var(--menta);padding:7px 12px}
+.comparacion select{background:#150d30;color:var(--crema);font:inherit;padding:3px 10px;min-width:107px;border:2px solid #a87cef;cursor:pointer}
+.comparacion select:focus{outline:2px solid var(--oro)}
+.segundo .columnas label{font-size:24px}
+.segundo footer{margin-top:6px}
+
+.libreta.custodia #respuesta.rechazo:before{display:none}
+.custodia .comparacion select{min-width:100px;font-size:22px}

@@ -1,0 +1,82 @@
+[
+  {
+    "title": "El marcador corrupto",
+    "voice": "Lina · Árbitra",
+    "line": "«Acaban de anunciar a Azul. Tengo aquí el acta firmada y dice que ganó Verde. ¿A quién le entrego esto?»",
+    "goal": "Determina qué resultado llegó al marcador antes de autorizar la premiación.",
+    "rooms": {
+      "arbitraje": {
+        "acta.txt": "S07 · Semifinal · Azul 3–1 Rojo.\nF08 · Final · Verde 3–1 Azul.\nActa firmada a las 18:02."
+      },
+      "cabina": {
+        "operador.txt": "Guardé las dos tarjetas con el mismo diseño. El marcador de la vista previa y el de la sala se veían idénticos."
+      },
+      "marcador": {
+        ".publicacion.log": "17:50 Vista previa S07.\n18:03 Destino F08 · Tarjeta enviada S07 · Pantalla AZUL 3–1 VERDE."
+      }
+    },
+    "choices": [
+      "Se cortó la conexión del marcador",
+      "Se publicaron los puntos de la semifinal",
+      "Se modificó el acta después de publicar"
+    ],
+    "hint": "El operador recuerda dos tarjetas. En el marcador, prueba ls -a para mostrar el historial oculto.",
+    "mission": "«La cabina preparó las dos partidas. Antes de llamar a los equipos, averigua qué terminó en la pantalla».",
+    "requiredEvidenceCount": 2
+  },
+  {
+    "id": "caso-02",
+    "title": "Una fila interminable",
+    "voice": "Leo · Inscripciones",
+    "line": "Atendí a una sola estudiante. La impresora le dio los turnos 81, 82 y 83. Si llamo al 82, ¿a quién estoy llamando?",
+    "goal": "Reconstruye R17. Compara la hora de cada envío con los turnos que se crearon.",
+    "requiredEvidenceCount": 3,
+    "rooms": {
+      "oficina": {
+        "atencion.txt": "18:12 · K2 · R17 · OP-46 · Una estudiante. Una pulsación observada. Recibió 81, 82 y 83.",
+        "aviso.txt": "18:30 · Mantenimiento del panel del vestíbulo. Los kioscos seguirán disponibles."
+      },
+      "kiosco": {
+        "cola.log": "18:10 R16 OP-45 envío inicial · sin confirmación\n18:11 R16 OP-45 reintento automático · confirmado\n18:12 R17 OP-46 envío inicial · sin confirmación\n18:13 R17 OP-46 reintento automático · sin confirmación\n18:13 R18 OP-47 envío inicial · sin confirmación\n18:14 R17 OP-46 reintento automático · confirmado\n18:15 R18 OP-47 reintento automático · confirmado",
+        "impresora.log": "18:12 papel OK · impresión 81\n18:13 papel OK · impresión 82\n18:14 papel OK · impresión 83"
+      },
+      "servidor": {
+        "entradas.log": "18:11 R16 OP-45 creado 80\n18:12 R17 OP-46 creado 81\n18:13 R18 OP-47 pendiente\n18:13 R17 OP-46 creado 82\n18:14 R17 OP-46 creado 83\n18:15 R18 OP-47 creado 84"
+      }
+    },
+    "choices": [
+      "La impresora repitió un mismo turno",
+      "La estudiante hizo tres solicitudes diferentes",
+      "El servidor creó turnos nuevos para los reintentos de una única solicitud"
+    ],
+    "hint": "Filtra por solicitud. El primer envío no cuenta como reintento. Busca la misma hora en los dos registros.",
+    "mission": "«Sigue la solicitud R17. Averigua qué operación era, cuántas veces se reintentó y qué turno se creó en el primer reintento»."
+  },
+  {
+    "title": "El osito de miel",
+    "voice": "Mara · Custodia de archivos",
+    "line": "«Leo acaba de corregir la lista. Iba a guardarla cuando sonó Honey Bear. Ahora veo dos envíos en la bóveda».",
+    "mission": "«Lee la placa del osito y abre el portátil junto a V3. Si detengo el envío equivocado, la feria se queda sin programa».",
+    "goal": "Reconstruye la alerta de Honey Bear. ¿Qué envío debes pausar para proteger el padrón?",
+    "rooms": {
+      "recepcion": {
+        "inventario.txt": "HB · Sensor de prácticas con datos ficticios.\nV3 · Bóveda de la feria. Único destino autorizado para V3: ARCHIVO.",
+        "entrega.txt": "18:20 · Leo entregó el padrón corregido. El turno 81 aparece una sola vez."
+      },
+      "sensor": {
+        "alerta.log": "18:19 HB · Prueba de sonido.\n18:21 HB · Ensayo programado · Colección DEMO · Salida simulada.\n18:23 HB · Fin del ensayo.",
+        "manual.txt": "La campana suena al iniciar cada ensayo. Los registros de V3 se guardan por separado."
+      },
+      "boveda": {
+        "envios.log": "18:20 T02 · V3 → ARCHIVO · acta F08 · FINALIZADO\n18:21 T04 · V3 → ARCHIVO · programa público · EN CURSO\n18:22 T09 · V3 → INVITADO · padrón privado · EN CURSO"
+      }
+    },
+    "choices": [
+      "Pausar T04 hacia ARCHIVO",
+      "Desactivar el sensor Honey Bear",
+      "Pausar T09 hacia INVITADO"
+    ],
+    "requiredEvidenceCount": 3,
+    "hint": "Primero distingue el ensayo de los envíos reales. Después compara los destinos con el inventario."
+  }
+]

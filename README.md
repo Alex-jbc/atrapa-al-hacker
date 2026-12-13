@@ -1,0 +1,145 @@
+<p align="center">
+  <img src="docs/media/logo.png" width="500" alt="Atrapa al hacker">
+</p>
+
+<p align="center"><strong>«Cada carpeta es una puerta, cada archivo es una pista y cada comando te acerca a la verdad»</strong></p>
+
+La árbitra sostiene la medalla. La pantalla anuncia a un equipo y el acta da por ganador a otro. Abre la terminal, escribe `ls` y elige qué puerta investigar.
+
+En **Atrapa al hacker** eres el auditor de una feria universitaria. La terminal simulada te permite aprender desde cero con archivos ficticios. Cuando escribes `cd`, tu personaje atraviesa la puerta que elegiste.
+
+La libreta guarda cada documento que lees. Elige una hipótesis, adjunta pruebas distintas y envía tu informe. Si la explicación falla, puedes corregirla sin perder lo investigado.
+
+**Tres casos jugables en local** · [Cómo empezar](#cómo-empezar) · [Controles](#controles) · [Arquitectura](#arquitectura) · [Pruebas](#pruebas)
+
+![El auditor frente a las tres puertas que revela el comando ls en la terminal de Custodia](docs/media/terminal.webp)
+
+## La feria universitaria
+
+| Expediente | El misterio | Tu informe |
+| --- | --- | --- |
+| 01 · El marcador corrupto | Lina tiene dos resultados para una misma final. ¿Qué ocurrió antes de la premiación? | Una hipótesis y dos pruebas. |
+| 02 · Una fila interminable | Leo atendió a una estudiante y el kiosco imprimió tres turnos. ¿Cuántas solicitudes hubo? | Tres pruebas y una comparación de operaciones, reintentos y turnos. |
+| 03 · El osito de miel | Suena la alarma de Honey Bear. Mara debe decidir qué hacer con dos envíos activos. | Tres pruebas y una comparación de horarios y destinos. |
+
+Cada veredicto correcto abre el siguiente expediente. La feria se completa al resolver los tres. Puedes repetir un caso sin perder la victoria anterior.
+
+![Sala de Custodia con el osito Honey Bear, el panel V3 y Mara esperando al auditor](docs/media/custodia.png)
+
+## Cómo empezar
+
+Necesitas Git, Node.js 22.12 o posterior, npm, Python 3 y un navegador de escritorio con teclado. Desde una terminal ejecuta lo siguiente.
+
+```sh
+git clone https://github.com/Alex-jbc/atrapa-al-hacker.git
+cd atrapa-al-hacker
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5174 --strictPort
+```
+
+Abre [el juego local](http://127.0.0.1:5174/) y mantén la terminal abierta. Selecciona **Jugar → El marcador corrupto**. Puedes leer la guía antes de empezar y volver a consultarla durante la investigación.
+
+Para jugar en local basta con dejar `VITE_VEREDICTO_URL` vacía, como en [.env.example](.env.example). La libreta mostrará **Ensayo local**. Vite busca `python` en Windows y `python3` en otros sistemas. Si usas otro intérprete, define `PYTHON` en tu terminal antes de iniciar Vite.
+
+## Controles
+
+| Tecla | Acción |
+| --- | --- |
+| Flechas y Enter | Elegir una opción del menú. |
+| W A S D | Caminar en la sala o en el mundo digital cuando el auditor tiene el control. |
+| E | Conversar, inspeccionar una placa o avanzar un diálogo. |
+| T | Abrir el portátil en el punto indicado o regresar a la sala. |
+| Esc | Dejar de escribir, cerrar la libreta o pausar en la sala. |
+| F | Abrir la libreta y preparar el informe. |
+| Enter | Volver a escribir o ejecutar el comando actual. |
+| Tab, ↑ y ↓ | Completar una palabra o recorrer el historial del expediente. |
+
+### Tu primera investigación
+
+Habla con Lina, acércate al marcador y pulsa **T**. Prueba estas líneas de una en una dentro del juego.
+
+```text
+ls
+cd cabina
+ls
+cat operador.txt
+cd ..
+```
+
+Con `ls -a` puedes ver también archivos ocultos. Usa `grep texto archivo` para buscar líneas y, a partir del segundo caso, `grep -c texto archivo` para contar coincidencias. `cd` sin argumentos vuelve a la raíz. Si te pierdes, escribe `help` o abre **Guía** para insertar un ejemplo sin ejecutarlo.
+
+Para revisar las pruebas, pulsa **Esc** y después **F**, o selecciona **Libreta**. Los comandos solo consultan el árbol de archivos ficticio en memoria. La música se activa tras la primera interacción y puedes ajustar el volumen en **Opciones**.
+
+### Guardado y estadísticas
+
+El juego guarda posición, diálogos completados, carpeta, pruebas, borrador, victorias y estadísticas en `localStorage` bajo `atrapa.progreso.v1`. Vuelve al mismo navegador y dirección para continuar. Cambiar el puerto, el dominio o el perfil cambia el espacio de guardado. Si falla el almacenamiento, un aviso indica que la partida solo se conserva durante la sesión.
+
+El reloj descuenta las pausas, el tiempo con la pestaña oculta y la espera del veredicto. El resumen cuenta los informes evaluados, los errores de consola y las ayudas solicitadas. La guía y Tab son gratuitos. El historial conserva hasta 50 comandos por expediente y se vacía al recargar.
+
+## Arquitectura
+
+Phaser 3 gestiona las escenas y las animaciones. TypeScript conecta el movimiento, la terminal y la libreta con el estado de la partida. Los controles y los textos se presentan en HTML sobre el lienzo del juego.
+
+```mermaid
+flowchart TD
+  subgraph Juego["Navegador"]
+    Menu["Menú y expedientes"] --> Sala["Sala y diálogos"]
+    Sala <--> Digital["Mundo digital y terminal simulada"]
+    Digital --> Archivos["Archivos ficticios en memoria"]
+    Archivos --> Libreta["Libreta e informe"]
+    Sala --> Libreta
+    Libreta --> Cliente["Cliente de veredictos"]
+    Libreta <--> Progreso["Partida en localStorage"]
+  end
+  subgraph Local["Disponible en desarrollo local"]
+    Vite["Vite y adaptador Python"] --> Python["Controlador local"]
+  end
+  subgraph AWS["AWS · despliegue pendiente"]
+    Amplify["Amplify Hosting"] -.->|Sirve dist| Menu
+    API["API Gateway HTTP"] -.-> Lambda["Lambda en Python"]
+  end
+  Cliente -->|POST /veredicto| Vite
+  Cliente -.->|POST /veredicto| API
+```
+
+**Hoy en local.** El [cliente de veredictos](src/systems/veredicto.ts) envía el informe a Vite. El [adaptador](dev/veredicto.py) invoca el mismo [controlador Python](aws/veredicto/lambda_function.py) preparado para Lambda. Una desconexión permite reintentar sin rehacer el informe.
+
+**AWS pendiente.** La [plantilla SAM](aws/template.yaml) define la API y Lambda. [Amplify](amplify.yml) publicará solo `dist`. Antes de compilar para producción hay que definir `VITE_VEREDICTO_URL` con la URL HTTPS completa de la API, incluida la ruta `/veredicto`. Un build sin esa URL permite revisar la interfaz, pero no validar informes. `npm run preview` tampoco inicia el adaptador local. Consulta [las instrucciones de despliegue](docs/AWS.md).
+
+## Pruebas
+
+Desde la raíz, instala las dependencias con `npm ci` y comprueba el controlador y la compilación.
+
+```sh
+python -m unittest discover -s tests
+npm run build
+```
+
+Para las pruebas de navegador, deja el servidor de desarrollo abierto con la configuración local y ejecuta en otra terminal los siguientes comandos. Se usa Playwright Core con Edge instalado. Para Chrome define `BROWSER=chrome`. La variable `DEMO_URL` permite elegir otro puerto.
+
+```sh
+npm test
+node tests/progreso.mjs
+node tests/custodia.mjs
+node tests/memoria.mjs
+node tests/reloj.mjs
+node tests/personalidad.mjs
+node tests/ambiente.mjs
+node tests/escenarios.mjs
+```
+
+Los recorridos comprueban movimiento, diálogos, foco de la consola, informes, reintentos, desbloqueo y persistencia al repetir. Las pruebas visuales revisan el pie del personaje, las reacciones de la fila y las animaciones del entorno. Las capturas de prueba quedan en `node_modules/.demo/`. Las pruebas de resolución contienen detalles de los desenlaces.
+
+## Limitaciones
+
+- El progreso pertenece a cada navegador. No hay sincronización entre dispositivos.
+- El juego prioriza escritorio y teclado. El límite configurado de 32 FPS no garantiza una velocidad sostenida en todos los equipos.
+- La publicación en AWS, la comprobación de CORS y una partida completa desde el dominio público siguen pendientes.
+
+## Autor y créditos
+
+**Alexander Jorge Bastidas Ceron** · Proyecto individual para el reto 04 de Videojuegos de la hackatón de Código Facilito.
+
+Diseño, narrativa y desarrollo de Alexander Jorge Bastidas Ceron con asistencia de Codex en programación y pruebas. Arte en píxeles con apoyo de generación de imágenes por IA y animaciones programadas para el juego. Música original con Web Audio. Motor Phaser 3, TypeScript, Vite, Python y tipografía Jersey 10 distribuida por Fontsource.
+
+[Proceso de arte](docs/Arte.md) · [Montaje de Inscripciones](docs/Arte-Caso-02.md) · [Animación de los estudiantes](docs/Reacciones.md)

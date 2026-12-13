@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+:root{--menta:#59ffdc;--oro:#ffca40;--crema:#fff3db;--noche:#150c30;--pixel:polygon(0 10px,6px 10px,6px 5px,12px 5px,12px 0,calc(100% - 12px) 0,calc(100% - 12px) 5px,calc(100% - 6px) 5px,calc(100% - 6px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 6px) calc(100% - 10px),calc(100% - 6px) calc(100% - 5px),calc(100% - 12px) calc(100% - 5px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 5px),6px calc(100% - 5px),6px calc(100% - 10px),0 calc(100% - 10px))}
+body{margin:0;background:#08051a;color:var(--crema);overflow:hidden;font:32px/1 'Jersey 10',monospace;user-select:none}
+#juego{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--escala));overflow:clip}
+#ui,.fondo,.capa{position:absolute;inset:0}
+#ui{z-index:1;pointer-events:none}
+button,input,.capa{pointer-events:auto}
+button,.marco{position:relative;isolation:isolate;clip-path:var(--pixel);background:linear-gradient(115deg,#57ffd9,#f7c7ff 30%,#ad5afa 70%,#69ffe9);border:0;color:inherit;font:inherit;padding:11px 23px}
+button:before,.marco:before{content:'';position:absolute;inset:4px;background:linear-gradient(115deg,#211040,#100922);clip-path:var(--pixel);z-index:-1}
+button{cursor:pointer;background:#bc56f4}
+button:enabled:is(:hover,:focus){outline:none;color:var(--noche);background:#ffec94}
+button:enabled:is(:hover,:focus):before{background:linear-gradient(#ffda54,#ffb623)}
+button:disabled{cursor:default}
+.plano{background:transparent;text-shadow:2px 3px #160d30}
+.plano:before{background:#120a2a99}
+.plano:is(:hover,:focus){text-shadow:none}
+kbd{font:inherit;background:var(--crema);color:var(--noche);border-radius:5px;padding:0 8px;margin-right:6px}
+.fondo{background:center/cover url('/assets/backgrounds/menu.png')}
+h1,.titulo{margin:0;position:absolute;transform:rotate(-2deg) skewX(-10deg);text-shadow:0 9px #580d74,0 14px #130222;filter:drop-shadow(0 0 9px #150425);font-weight:400;-webkit-text-stroke:4px;letter-spacing:1px}
+h1{left:75px;top:108px;font-size:122px;line-height:.75}
+h1 span{display:block;color:var(--menta);font-size:164px}
+h1:before,h1:after,.titulo:after{content:'';position:absolute;width:84px;height:17px;top:-19px;left:-14px;border:7px solid var(--menta);border-width:7px 0 0 8px;box-shadow:-9px -6px #e164fc}
+h1:after,.titulo:after{left:auto;top:auto;bottom:-30px;right:4px;transform:rotate(180deg);width:160px}
+.inicio{position:absolute;left:70px;top:357px;display:grid;width:262px;gap:16px;filter:drop-shadow(0 5px 0 #180929)}
+.inicio button{font-size:44px;padding:6px 0;transition:transform .12s}
+.inicio button:is(:focus,:hover){transform:scale(1.06)}
+.inicio button:is(:focus,:hover):after{content:'▶';position:absolute;left:19px;top:17px;font:22px Arial}
+#musica{position:absolute;right:16px;bottom:12px}
+.capa{display:grid;place-items:center;background:#070318ac;z-index:8}
+.panel{width:670px;padding:34px;text-align:center;filter:drop-shadow(0 5px 5px #090317)}
+h2,h3,p{font-weight:400;margin:0}
+h2{font-size:62px;color:var(--menta);margin-bottom:18px}
+p{margin:14px 0 22px;line-height:1.08}
+.cita,.numero{color:var(--oro)}
+input[type=range]{display:block;margin:28px auto;width:76%;accent-color:var(--menta)}
+.difuso{filter:blur(4px) brightness(.54);transform:scale(1.02)}
+.titulo{font-size:88px;color:var(--crema);top:30px;left:0;right:0;text-align:center;transform:skewX(-10deg);-webkit-text-stroke:1px}
+.titulo:after{bottom:-8px;right:412px;height:4px}
+#casos{display:flex;justify-content:center;gap:25px;position:absolute;inset:161px 0 auto}
+.tarjeta{width:362px;height:468px;background:linear-gradient(#e4bcff,#653789,#cd9dfa);padding:12px 12px 27px;font-size:32px}
+.tarjeta:before{inset:6px}
+.tarjeta:disabled .arte{filter:brightness(.55) saturate(.72)}
+.candado{position:absolute;right:25px;top:25px;width:77px;height:81px;padding:10px;background:#160a36ed;border:4px solid #d18bff;clip-path:var(--pixel)}
+.tarjeta:disabled:hover .numero{color:var(--oro)}
+.tarjeta:enabled{background:#ffda55;color:var(--crema);transform:scale(1.035)}
+.tarjeta:enabled:is(:focus,:hover):before{background:#201237}
+.pie span{align-self:center;font-size:24px;color:#e0ceff}
+.tarjeta:enabled:not(:focus,:hover){background:#8458c2;transform:none}
+.tarjeta:focus .numero,.tarjeta:hover .numero{color:var(--menta)}
+#memoria{position:fixed;bottom:0;left:50%;transform:translateX(-50%);padding:1px 12px;background:#251347;color:#ffdf90;font-size:18px;pointer-events:none;z-index:10}
+.arte{display:block;aspect-ratio:1;width:100%;object-fit:contain;clip-path:var(--pixel)}
+.tarjeta:after{content:'';position:absolute;bottom:10px;left:27%;width:46%;height:9px;background:repeating-linear-gradient(90deg,#ffca40 0 8px,transparent 8px 13px)}
+.numero{display:block;margin:12px auto 1px;font-size:27px}
+.numero.repeticion{font-size:21px;line-height:27px}
+.pie{position:absolute;bottom:10px;left:25px;right:25px;display:flex;justify-content:space-between}
+.tarjeta:enabled:is(:focus,:hover){color:var(--crema);background:#ffd04b} kbd{text-shadow:none}
+/* Cuatro recortes del atlas de botones. El fondo y la etiqueta son independientes. */
+button.boton-kit,.segundo #enviar{background:transparent;clip-path:none;color:var(--crema);padding:14px 38px;min-width:245px;font-size:27px}
+button.boton-kit:before,.segundo #enviar:before{inset:0;clip-path:none;background:url('/assets/caso-02/botones.png') center 5.18%/112% 435.42% no-repeat;image-rendering:pixelated}
+button.boton-kit:enabled:is(:hover,:focus),.segundo #enviar:enabled:is(:hover,:focus){color:var(--noche);background:none}
+button.boton-kit:enabled:is(:hover,:focus):before,.segundo #enviar:enabled:is(:hover,:focus):before{background:url('/assets/caso-02/botones.png') center 35.2%/112% 435.42% no-repeat}
+.segundo #enviar:enabled:before{background:url('/assets/caso-02/botones.png') center 5.18%/112% 435.42% no-repeat}
+.segundo #enviar:enabled{background:transparent;color:var(--crema)}
+button.boton-kit:enabled:active:focus:before,.segundo #enviar:enabled:active:focus:before{background-position:center 65.22%}
+button.boton-kit:disabled:before,.segundo #enviar:disabled:before{background-position:center 95.24%}

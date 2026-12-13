@@ -1,0 +1,22 @@
+#manual{position:absolute;bottom:12px;left:20px}
+.guia-auditor{background:#080421d9}
+.guia-auditor .panel{width:1156px;padding:19px 36px;text-align:left;font-size:26px}
+.guia-auditor header,.guia-auditor footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.guia-auditor header span{color:#d4b3fa;letter-spacing:2px;font-size:23px}
+.guia-auditor h2{margin:0;font-size:55px}
+.guia-auditor h3{font-size:34px;color:var(--oro);margin-bottom:10px}
+.guia-auditor footer{color:#d7c9ff}
+.guia-auditor footer button{font-size:30px}
+.manual{display:grid;grid-template-columns:38% 62%;border-block:2px solid #694598;margin:12px 0;padding:12px 0}
+.manual section:first-child{padding-right:26px}
+.manual section:first-child div{display:flex;align-items:center;gap:7px;min-height:40px}
+.manual section+section{border-left:2px solid #573781;padding-left:30px}
+.manual h3:not(:first-child){margin-top:22px}
+.manual p{margin:5px 0 10px;font-size:25px;color:#d9cff5}
+.manual section:first-child p{margin:17px 0 0;padding:12px 16px;border-left:4px solid var(--menta);background:#2d1a4e;color:var(--crema)}
+.manual kbd{white-space:nowrap;padding:2px 9px}
+.ejemplo{display:grid;grid-template-columns:273px 1fr;align-items:center;gap:12px;border-bottom:1px solid #493065;min-height:44px}
+.ejemplo code,.ejemplo button{font: bold 18px/1.1 Consolas,monospace;color:var(--menta);text-align:left}
+.ejemplo button{padding:9px 13px;background:#432471;clip-path:none}
+.ejemplo button:before{display:none}
+.ejemplo button:enabled:is(:focus,:hover){background:var(--menta);color:var(--noche)}
