@@ -8,7 +8,7 @@ type Imagenes = Record<string,string>
 // expediente soltamos sus hojas exclusivas y los clips que apuntan a ellas.
 const exclusivos = [
   {imagenes:['sala','lina','medalla','digital'],animaciones:['lina-habla','lina-espera','lina-celebra']},
-  {imagenes:['fila','leo','estudiantes','kiosco','reacciones'],animaciones:['leo-habla','leo-espera','leo-susto','leo-celebra']},
+  {imagenes:['fila','leo','estudiantes','kiosco','reacciones','testigo81','colaK2'],animaciones:['leo-habla','leo-espera','leo-susto','leo-celebra']},
   {imagenes:['custodia','circuitos','osoHB','abeja','mara','fiesta','turbina'],animaciones:['mara-espera','mara-habla','mara-celebra','mara-alarma']}
 ]
 export function prepararCaso(scene:Phaser.Scene,id:number) {
@@ -20,7 +20,10 @@ export function prepararCaso(scene:Phaser.Scene,id:number) {
     for(const clave of recursos.animaciones) if(scene.anims.exists(clave)) scene.anims.remove(clave)
     recursos.imagenes.forEach(soltar)
   })
-  if (id===0) soltar('red')
+  if (id===0) {
+    soltar('red')
+    soltar('indicios')
+  }
 }
 
 export function cargar(escena: Phaser.Scene, imagenes: Imagenes) {

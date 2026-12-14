@@ -3,10 +3,11 @@ import type { Partida } from '../../juego/partida'
 import { lugares } from '../../juego/suelo'
 import atlas from './atlas.json'
 import { impresora } from '../../motor/musica'
+import { monitores } from './monitores'
 
 export const inscripciones = {
   fila:'caso-02/sala.webp', leo:'caso-02/leo.webp', estudiantes:'caso-02/estudiantes.webp',
-  kiosco:'caso-02/kiosco.webp', reacciones:'caso-02/reacciones.webp'
+  kiosco:'caso-02/kiosco.webp', reacciones:'caso-02/reacciones.webp', testigo81:'caso-02/testigo.webp'
 }
 
 function recortar(scene:Phaser.Scene) {
@@ -99,8 +100,9 @@ function papeleo(scene:Phaser.Scene,leo:Phaser.GameObjects.Sprite) {
   hoja.fillStyle(0x332457).fillRect(-16,-11,32,22)
   hoja.fillStyle(0xfff3db).fillRect(-14,-9,28,18)
   hoja.fillStyle(0x814ca7).fillRect(-9,-5,18,3).fillRect(-9,1,13,3)
+  // El papel pasa por las manos, por debajo de las gafas de Leo.
   scene.tweens.add({targets:hoja,x:1138,y:264,angle:9,duration:1300,repeat:-1,repeatDelay:1900,
-    ease:'Sine.easeInOut',onUpdate:t=>{ hoja.y=253+11*t.progress-19*Math.sin(Math.PI*t.progress) }})
+    ease:'Sine.easeInOut',onUpdate:t=>{ hoja.y=253+11*t.progress+6*Math.sin(Math.PI*t.progress) }})
   scene.tweens.add({targets:leo,angle:{from:-3,to:3},duration:1300,repeat:-1,yoyo:true,repeatDelay:300})
 }
 
@@ -128,14 +130,17 @@ function atasco(scene:Phaser.Scene) {
 export function montarFila(scene:Phaser.Scene, p:Partida) {
   const resuelto = !!p.desenlace
   recortar(scene)
-  const leo = scene.add.sprite(1080,276,'leo','preocupado').setScale(.18).play('leo-espera')
+  const leo = scene.add.sprite(1080,276,'leo','preocupado').setScale(.131).play('leo-espera')
   const kiosco = scene.add.sprite(406,376,'kiosco','espera').setScale(.30).setDepth(376)
   const texto = (x:number,y:number,s:string,tam:number,color:string) => scene.add.text(x,y,s,{
     fontFamily:'"Jersey 10", monospace',fontSize:tam+'px',color,stroke:'#0d0923',strokeThickness:4
   }).setOrigin(.5)
-  texto(406,221,'K2',32,'#ffe26c')
+  scene.add.rectangle(406,215,54,29,0x160c36).setStrokeStyle(3,0xffd361)
+  texto(406,214,'K2',30,'#ffe26c')
+  const control = monitores(scene)
   const titulo = texto(680,113,'TURNOS EMITIDOS',30,'#57ffe0')
   const numeros = texto(680,156,'81 · 82 · 83',54,'#ffdb73')
+  const sombras = lugares.map(([x,y])=>scene.add.ellipse(x,y-3,48,11,0x120423,.48))
   const fila = ['auriculares','movil','gorra','reloj'].map((nombre,i)=>{
     const [x,y] = lugares[i]
     return scene.add.image(x,y,'estudiantes',nombre).setScale(.19).setDepth(y)
@@ -150,6 +155,7 @@ export function montarFila(scene:Phaser.Scene, p:Partida) {
     }
     if (p.averia) {
       desorden()
+      control.setFrame(2)
       reaccionar(scene,fila,false)
     }
     else {
@@ -168,6 +174,7 @@ export function montarFila(scene:Phaser.Scene, p:Partida) {
           leo.play('leo-susto')
         }
         desorden()
+        control.setFrame(1)
         numeros.setText('81 · 82')
         pararEspera?.()
         reaccionar(scene,fila,true)
@@ -175,25 +182,29 @@ export function montarFila(scene:Phaser.Scene, p:Partida) {
         impresora()
       })
       scene.time.delayedCall(2920,()=>{
+        control.setFrame(2)
         numeros.setText('81 · 82 · 83')
         impresora()
       })
     }
   } else {
+    control.setFrame(2)
     kiosco.setFrame('papel')
     fila.forEach((persona,i)=>scene.tweens.add({
       targets:persona,y:'-=7',duration:125,delay:95+i*120,yoyo:true,ease:'Quad.easeOut'
     }))
     scene.time.delayedCall(420,()=>{
       kiosco.setFrame('confirmado')
+      control.setFrame(3)
       titulo.setText('Atendiendo 81').setFontSize(40)
       numeros.setText('Siguiente 84').setFontSize(38)
       // La estudiante sale por la parte posterior de la fila. Las demás avanzan una plaza.
-      scene.tweens.add({targets:fila[0],y:318,duration:300,onComplete:()=>{
-        scene.tweens.add({targets:fila[0],x:1015,y:385,duration:1030,ease:'Sine.easeInOut'})
+      const primera=[fila[0],sombras[0]]
+      scene.tweens.add({targets:primera,y:318,duration:300,onComplete:()=>{
+        scene.tweens.add({targets:primera,x:1015,y:385,duration:1030,ease:'Sine.easeInOut'})
         fila.slice(1).forEach((persona,i)=>{
           const [x,y] = lugares[i]
-          scene.tweens.add({targets:persona,x,y,duration:510,delay:i*125,ease:'Sine.easeOut'})
+          scene.tweens.add({targets:[persona,sombras[i+1]],x,y,duration:510,delay:i*125,ease:'Sine.easeOut'})
         })
       }})
     })

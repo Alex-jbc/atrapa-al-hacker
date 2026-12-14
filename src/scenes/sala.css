@@ -30,12 +30,12 @@
 .metricas span{padding:6px 10px;text-align:left;background:#38205c}
 .metricas b{float:right;color:var(--menta);font-weight:400}
 .puente{color:var(--menta);font-size:23px;margin-top:5px}
-#destino.fila{left:1062px;top:135px}
+#destino.fila{left:1062px;top:151px}
 #destino.fila.objetivo{left:388px;top:166px}
 .turnos{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
 #testigo{position:absolute;left:476px;top:260px;background:#201139;border:3px solid var(--menta);color:var(--menta);padding:0 9px 6px;clip-path:var(--pixel);line-height:.8}
 
-#destino.archivo{left:1014px;top:111px}
+#destino.archivo{left:1011px;top:150px}
 #destino.archivo.objetivo{left:622px;top:199px}
 #destino.archivo.osito{left:220px;top:88px}
 

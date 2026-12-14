@@ -13,5 +13,5 @@ export function crearMara(scene:Phaser.Scene) {
     animar('alarma',[3,4,4,4,4,4,4,3],6,0,0)
     animar('celebra',[5,5,5,0,5],5,2400)
   }
-  return scene.add.sprite(1029,280,'mara',0).setOrigin(.5,.945).setDisplaySize(139,139).play('mara-espera')
+  return scene.add.sprite(1029,280,'mara',0).setOrigin(.5,.945).setDisplaySize(84,84).play('mara-espera')
 }

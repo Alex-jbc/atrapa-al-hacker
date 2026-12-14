@@ -28,7 +28,7 @@
     "id": "caso-02",
     "title": "Una fila interminable",
     "voice": "Leo · Inscripciones",
-    "line": "«Una estudiante, tres turnos. 81, 82 y 83. Cuando se atascó, vi un símbolo extraño en la pantalla de K2».",
+    "line": "«¿Ves a la chica de los auriculares? Le salió el 81. Antes de que pudiera llamarla, K2 escupió dos turnos más y apareció NØ».",
     "goal": "Reconstruye R17. Compara la hora de cada envío con los turnos que se crearon.",
     "requiredEvidenceCount": 3,
     "rooms": {
@@ -50,13 +50,13 @@
       "El servidor creó turnos nuevos para los reintentos de una única solicitud"
     ],
     "hint": "Filtra por solicitud. El primer envío no cuenta como reintento. Busca la misma hora en los dos registros.",
-    "mission": "«Sigue la solicitud R17. Averigua qué operación era, cuántas veces se reintentó y qué turno se creó en el primer reintento»."
+    "mission": "«Aquí están los tres. Sigue R17 en el kiosco y el servidor. Necesito la operación, cuántos reintentos hubo y qué turno salió en el primero»."
   },
   {
     "title": "El osito de miel",
     "voice": "Mara · Custodia de archivos",
-    "line": "«¡Espera! Sonó Honey Bear y apareció una sesión que no reconozco. Iba a guardar la lista de Leo. Ahora hay dos envíos en la bóveda».",
-    "mission": "«Lee la placa del osito y abre el portátil junto a V3. Si detengo el envío equivocado, la feria se queda sin programa».",
+    "line": "«Leo me entregó la lista corregida. Luego sonó Honey Bear y vi la firma NØ en V3. Hay dos envíos en marcha. ¿Cuál detengo?»",
+    "mission": "«Lee la placa del osito y revisa los registros de V3. Si paro el envío equivocado, toda la feria se queda sin programa».",
     "goal": "Reconstruye la alerta de Honey Bear. ¿Qué envío debes pausar para proteger el padrón?",
     "rooms": {
       "recepcion": {

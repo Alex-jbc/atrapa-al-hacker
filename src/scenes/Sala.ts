@@ -8,7 +8,7 @@ import { abrirPortatil } from '../motor/portatil'
 import { celebrar, reflejos } from '../casos/marcador/efectosSala'
 import { Postura, prepararPersonaje } from '../motor/personaje'
 import { transitable } from '../juego/suelo'
-import { retrato } from '../interfaz/retrato'
+import { primerPlano, retrato } from '../interfaz/retrato'
 import { crearLina } from '../casos/marcador/lina'
 import { inscripciones, montarFila } from '../casos/inscripciones/inscripciones'
 import { impresora } from '../motor/musica'
@@ -41,7 +41,8 @@ export class Sala extends Phaser.Scene {
 
   private get segundo() { return this.partida.casoId===1 }
   private get tercero() { return this.partida.casoId===2 }
-  private get imagenes() { return {...compartidas,...(this.tercero && this.partida.desenlace ? {
+  private get imagenes() { return {...compartidas,...(this.segundo || this.tercero ? {indicios:'characters/indicios.webp'} : {}),
+    ...(this.tercero && this.partida.desenlace ? {
     fiesta:'caso-03/fiesta.webp', red:'caso-02/digital.webp', puerta:'puertas.webp'
   } : {}),...(this.tercero ? archivo : this.segundo ? inscripciones : feria)} }
   init(p:Partida) { this.partida = p }
@@ -176,8 +177,9 @@ export class Sala extends Phaser.Scene {
     const p = this.partida
     if (k==='e' && this.cercaOso()) {
       this.modo = 'dialogo'
-      panel(`<h2>Honey Bear · HB</h2><p>En la placa se lee «Soy el osito de prácticas». Al dorso, una nota de Mara dice «Anota cuándo empieza el ensayo. El reloj de V3 y el mío marcan la misma hora».</p>
+      const placa = panel(`<h2>Honey Bear · HB</h2><p>«Soy el osito de prácticas. Mi campana anuncia el inicio del ensayo. Mi reloj y el de V3 marcan la misma hora».</p>
         <button id="seguir">Entendido　[E]</button>`)
+      this.terminarDialogo = primerPlano(this,placa,'oso')
       p.testigo = true
       this.events.emit('placa')
       p.guardar()
@@ -186,9 +188,10 @@ export class Sala extends Phaser.Scene {
       el('seguir').focus()
     } else if (k==='e' && this.cercaTestigo()) {
       this.modo = 'dialogo'
-      panel(`<h2>Estudiante · Turno 81</h2>
-        <p>«Pulsé una vez. La pantalla decía “esperando confirmación” y después salieron tres papeles».</p>
+      const testimonio = panel(`<h2>Estudiante · Turno 81</h2>
+        <p>«Pulsé una vez. Decía “esperando confirmación”. Cuando quise guardar mi turno, ya tenía tres. ¿Perdí mi lugar?»</p>
         <button class="boton-kit" id="seguir">Continuar　[E]</button>`)
+      this.terminarDialogo = primerPlano(this,testimonio,'testigo')
       p.testigo = true
       el('testigo')?.remove()
       p.guardar()
@@ -196,12 +199,21 @@ export class Sala extends Phaser.Scene {
       el('seguir').focus()
     } else if (k === 'e' && this.cercaMostrador()) {
       this.modo = 'dialogo'
-      const dialogo = panel(`<h2>${p.caso.voice}</h2><p id="frase">${p.caso.line}</p>
+      const frase = this.segundo && p.testigo
+        ? '«La escuchaste. Pulsó una vez y aquí tengo tres turnos distintos. Si llamo al 82, ¿quién va a contestar?»'
+        : p.caso.line
+      const dialogo = panel(`<h2>${p.caso.voice}</h2><p id="frase">${frase}</p>
         <button id="seguir">Continuar　[E]</button>`)
       if (this.segundo) el('seguir').className = 'boton-kit'
       this.terminarDialogo = retrato(this.asesor,dialogo)
       el('seguir').onclick = () => {
-        el('frase').textContent = p.caso.mission ?? p.caso.goal
+        if (this.segundo || this.tercero) {
+          this.terminarDialogo?.()
+          this.terminarDialogo = primerPlano(this,dialogo,this.segundo ? 'leo' : 'mara')
+        }
+        el('frase').textContent = this.tercero && p.testigo
+          ? '«Ya leíste la placa. Compara la hora del ensayo con los envíos de V3. Tengo que proteger la lista sin detener el programa de la feria».'
+          : p.caso.mission ?? p.caso.goal
         el('seguir').textContent = this.tercero ? (p.testigo ? 'Ir a V3　[E]' : 'Buscar a Honey Bear　[E]') : this.segundo ? 'Ir a K2　[E]' : 'Ir al marcador　[E]'
         el('seguir').onclick = () => {
           p.hablo = true

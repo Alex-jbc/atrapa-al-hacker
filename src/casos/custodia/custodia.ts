@@ -23,8 +23,12 @@ function maquinaria(scene:Phaser.Scene,cerrado:boolean) {
     macetas.fillStyle(0xede6ff).fillRect(x-34,y-9,59,2).fillRect(x-11,y+22,14,1)
     macetas.fillStyle(0x100927).fillRect(x-37,y+44,74,5)
   }
-  const hojas=[147,1133].map((x,i)=>scene.add.image(x,586,'brisa',i*7).setOrigin(.5,43/46)
-    .setScale(2).setFlipX(i===1))
+  // Las macetas del primer plano tienen la misma densidad que las de la feria.
+  // Las dos capas comparten la hoja y el reloj del follaje.
+  const hojas=[147,1133].flatMap((x,i)=>[
+    scene.add.image(x,586,'brisa',i*7).setOrigin(.5,43/46).setScale(2.35).setFlipX(i===1),
+    scene.add.image(x,586,'brisa',i*7+5).setOrigin(.5,43/46).setScale(2.5,1.45).setFlipX(i===0)
+  ])
   // Un rotor compartido por las dos torres en primer plano.
   if(!scene.textures.exists('turbina')){
     const t=scene.textures.createCanvas('turbina',36,36)!
