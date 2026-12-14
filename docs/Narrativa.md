@@ -27,9 +27,9 @@ Alternativa a la apertura A. Conserva los documentos y la resolución. Entra un 
 
 ## 02 · Una fila interminable
 
-Leo señala el panel. «Atendí a una sola estudiante. La impresora le dio los turnos 81, 82 y 83. Si llamo al 82, ¿a quién estoy llamando?».
-La estudiante de auriculares responde al interactuar. «Pulsé una vez. La pantalla decía “esperando confirmación” y después salieron tres papeles».
-Leo entrega la misión. «Busca la solicitud R17. Quiero saber si se repitió el papel, el envío o el registro. Comprueba las tres cosas antes de cerrar la fila».
+Los monitores del puesto de control reflejan lo que ocurre en K2. Al salir los turnos 81, 82 y 83 se acumulan tres comprobantes. La estudiante de los auriculares mira el papel que lleva en la mano y pregunta si perdió su lugar.
+
+Si el auditor ya habló con ella, Leo recuerda que solo pulsó una vez y pregunta quién respondería al llamar al 82. Si llega directamente al mostrador, Leo le señala a la estudiante y menciona la firma NØ. En ambos recorridos levanta los tres comprobantes al pedir que se reconstruya la solicitud R17.
 
 Pulsar T junto al kiosco K2. En la terminal, ls muestra oficina, kiosco y servidor. La guía usa únicamente la sintaxis de los comandos. Las sugerencias de investigación se solicitan en la libreta. El jugador puede contar coincidencias con grep -c o leer con cat con el mismo valor probatorio. El informe pide comparar la operación de R17, sus reintentos y el turno del primer reintento. Al terminar se explica la idempotencia. Una búsqueda sin coincidencias no añade evidencia. La libreta distingue la operación OP-46 de los tres turnos emitidos.
 
@@ -41,7 +41,9 @@ Victoria. «R17 era una sola solicitud. El kiosco volvió a enviarla y el servid
 
 **Enlace con Inscripciones.** Al cerrar K2, Mara llama a Leo por la lista corregida del turno 81. Una campana suena en Custodia. En el inventario se identifica a Honey Bear como HB, un sensor de prácticas. V3 es la bóveda de la feria.
 
-**En la sala.** El panel indica dos envíos activos. La luz en el suelo guía al jugador hasta Mara. «Leo acaba de corregir la lista. Iba a guardarla cuando sonó Honey Bear. Ahora veo dos envíos en la bóveda». Mara pide leer la placa del osito antes de abrir el portátil. La placa indica que ambos relojes coinciden. Es posible inspeccionarla antes de hablar con Mara. La partida recuerda la lectura y dirige al auditor a V3 cuando completa ambos pasos.
+**En la sala.** El panel indica dos envíos activos. La luz en el suelo guía al jugador hasta Mara, que acaba de recibir la lista corregida de Leo. Tras la campana de Honey Bear descubre la firma NØ en V3. Detener el envío equivocado dejaría a la feria sin programa.
+
+Mara levanta la mano junto a su tableta y pide leer la placa. El osito cambia de expresión al explicar que su reloj coincide con el de V3. Si el auditor ya leyó la placa, Mara le pide comparar la hora del ensayo con los envíos y lo dirige a V3.
 
 **En la terminal.** La carpeta recepcion contiene el inventario y una entrega que enlaza con Leo. El sensor distingue la prueba de sonido del ensayo. La bóveda muestra el acta F08 del primer caso, un envío del programa y otro del padrón. Hay que identificar el ensayo por su hora, contrastar el destino autorizado y justificar qué operación requiere una pausa. El archivo de entrega y el manual aportan contexto. El informe pide tres evidencias distintas y tres datos además de la hipótesis.
 
